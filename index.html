@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Precificação & Agenda — Professor Particular Domiciliar (v2.2)</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #1e3a8a;
+      --primary-hover: #172554;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Tela de Login / Cadastro do Professor */
+    .auth-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .auth-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .auth-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .auth-card h1 { font-size: 1.2rem; }
+    .auth-card p.sub { font-size: 0.86rem; color: var(--muted); margin-top: 2px; }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-alt);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .auth-tab {
+      border: none;
+      background: transparent;
+      padding: 8px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .auth-tab.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: var(--shadow);
+    }
+
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin: 16px 0 12px;
+    }
+
+    .auth-divider::before,
+    .auth-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: var(--shadow);
+    }
+
+    .header-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+
+    .brand-badge {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 8px 10px;
+      border-radius: 10px;
+    }
+
+    .brand h1 { font-size: 1.12rem; font-weight: 700; }
+    .brand p { font-size: 0.8rem; color: var(--muted); }
+
+    .session-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .user-chip {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .container {
+      max-width: 1260px;
+      margin: 22px auto;
+      padding: 0 20px;
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover { color: var(--text); border-color: #cbd5e1; }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Cards & Grid */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card h2 { font-size: 1.05rem; font-weight: 700; }
+    .card-subtitle { font-size: 0.84rem; color: var(--muted); margin-top: 2px; }
+
+    /* KPI Cards */
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi .label { font-size: 0.78rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+    .kpi .value { font-size: 1.45rem; font-weight: 800; margin: 4px 0; color: var(--text); }
+    .kpi .hint { font-size: 0.78rem; color: var(--muted); }
+    .kpi.highlight { border-left: 4px solid var(--primary); background: var(--primary-soft); }
+    .kpi.accent { border-left: 4px solid var(--accent); background: var(--accent-soft); }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: #334155; }
+    .field small { font-size: 0.74rem; color: var(--muted); }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input[type="color"] {
+      padding: 3px;
+      height: 38px;
+      cursor: pointer;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: var(--surface-alt); color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover { background: #e2e8f0; }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
+    .btn-danger:hover { background: #fee2e2; }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
+    .btn-full { width: 100%; }
+
+    /* Highlight Tarifas */
+    .tariff-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .tariff-box .t-title { font-size: 0.78rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .tariff-box .t-price { font-size: 1.35rem; font-weight: 800; color: var(--primary); margin: 4px 0; }
+    .tariff-box .t-sub { font-size: 0.8rem; color: #334155; }
+
+    /* Student List */
+    .student-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+
+    .student-card {
+      border: 1px solid var(--border);
+      border-left-width: 6px;
+      border-radius: 10px;
+      padding: 14px;
+      background: #fff;
+    }
+
+    .student-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .student-name { font-weight: 700; font-size: 0.98rem; }
+    .student-meta { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+    .pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-top: 8px;
+      margin-right: 4px;
+    }
+    .pill-package { background: var(--accent-soft); color: var(--accent); }
+    .pill-single { background: var(--primary-soft); color: var(--primary); }
+    .pill-diag { background: var(--warn-soft); color: var(--warn); }
+
+    /* Visual Calendar */
+    .cal-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(110px, 1fr));
+      gap: 8px;
+      overflow-x: auto;
+    }
+
+    .cal-dow {
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      padding: 6px 4px;
+    }
+
+    .cal-day {
+      min-height: 112px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px;
+      background: #fff;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cal-day:hover { border-color: var(--primary); }
+    .cal-day.weekend { background: #fffbeb; border-color: #fde68a; }
+    .cal-day.selected { outline: 2px solid var(--primary); border-color: var(--primary); }
+    .cal-day.empty { background: #f8fafc; opacity: 0.55; cursor: default; }
+
+    .cal-day-num {
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .event-chip {
+      font-size: 0.71rem;
+      font-weight: 600;
+      color: #fff;
+      padding: 3px 6px;
+      border-radius: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
+    }
+
+    .day-detail-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+    th { background: var(--surface-alt); font-weight: 700; color: #334155; }
+    tr:hover td { background: #f8fafc; }
+
+    .status-msg {
+      font-size: 0.84rem;
+      padding: 9px 12px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+    .status-ok { background: var(--accent-soft); color: var(--accent); }
+    .status-err { background: var(--danger-soft); color: var(--danger); }
+
+    @media (max-width: 640px) {
+      .cal-grid { grid-template-columns: repeat(7, minmax(92px, 1fr)); gap: 5px; }
+      .cal-day { min-height: 96px; padding: 5px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TELA INICIAL DE LOGIN E CADASTRO DO PROFESSOR -->
+  <section id="authView" class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="auth-logo">PR</div>
+        <div>
+          <h1>Agenda & Precificação</h1>
+          <p class="sub">Acesso individual do professor particular</p>
+        </div>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tabLoginMode" onclick="switchAuthMode('login')">Entrar</button>
+        <button type="button" class="auth-tab" id="tabRegisterMode" onclick="switchAuthMode('register')">Cadastrar Login</button>
+      </div>
+
+      <!-- Formulário de Login -->
+      <form id="loginForm" onsubmit="handleLoginSubmit(event)">
+        <div class="field">
+          <label for="loginEmail">E-mail do professor</label>
+          <input type="email" id="loginEmail" required placeholder="professor@exemplo.com" />
+        </div>
+        <div class="field">
+          <label for="loginPassword">Senha</label>
+          <input type="password" id="loginPassword" required placeholder="Sua senha" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Acessar meu calendário</button>
+        <div id="loginFeedback" class="status-msg hidden"></div>
+      </form>
+
+      <!-- Formulário de Cadastro de Novo Login -->
+      <form id="registerForm" class="hidden" onsubmit="handleRegisterSubmit(event)">
+        <div class="field">
+          <label for="regName">Nome completo do professor</label>
+          <input type="text" id="regName" required placeholder="Ex.: Prof. Ana Paula" />
+        </div>
+        <div class="field">
+          <label for="regEmail">E-mail de acesso</label>
+          <input type="email" id="regEmail" required placeholder="professor@exemplo.com" />
+        </div>
+        <div class="field">
+          <label for="regPassword">Criar senha (mín. 6 caracteres)</label>
+          <input type="password" id="regPassword" minlength="6" required placeholder="Crie uma senha" />
+        </div>
+        <div class="field">
+          <label for="regPasswordConfirm">Confirmar senha</label>
+          <input type="password" id="regPasswordConfirm" minlength="6" required placeholder="Repita a senha" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Cadastrar e abrir meu calendário</button>
+        <div id="registerFeedback" class="status-msg hidden"></div>
+      </form>
+
+      <div class="auth-divider">ou</div>
+      <button type="button" class="btn btn-secondary btn-full" onclick="enterGuestMode()">
+        Testar agora sem login (salvo neste aparelho)
+      </button>
+    </div>
+  </section>
+
+  <!-- APLICAÇÃO PRINCIPAL DO PROFESSOR -->
+  <div id="appView" class="hidden">
+    <header>
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-badge">v2.2</div>
+          <div>
+            <h1>Precificação & Agenda Domiciliar</h1>
+            <p>Hora-aula de 50 min • Renda extra • Pacotes de 4 aulas mensais</p>
+          </div>
+        </div>
+        <div class="session-bar">
+          <span class="user-chip" id="currentUserBadge">Professor</span>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="logoutProfessor()">Sair / Trocar login</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <nav class="tabs">
+        <button class="tab-btn active" data-tab="params" onclick="switchTab('params')">1. Parâmetros Fixos</button>
+        <button class="tab-btn" data-tab="students" onclick="switchTab('students')">2. Cadastro de Alunos</button>
+        <button class="tab-btn" data-tab="calendar" onclick="switchTab('calendar')">3. Calendário Visual</button>
+        <button class="tab-btn" data-tab="analytics" onclick="switchTab('analytics')">4. Análise Global</button>
+      </nav>
+
+      <!-- ABA 1: PARÂMETROS FIXOS GLOBAIS -->
+      <section id="tab-params" class="panel active">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Parâmetros Fixos do Professor (Aplicados a Todos os Alunos)</h2>
+              <div class="card-subtitle">Defina uma vez os valores base. Ao alterar qualquer campo, o sistema recalcula tarifas, calendário e arrecadação.</div>
+            </div>
+            <button class="btn btn-secondary btn-sm" onclick="resetParamsToDefault()">Restaurar padrão</button>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="pBaseClassPrice">Valor fixo da hora-aula (50 min) — R$</label>
+              <input type="number" id="pBaseClassPrice" step="0.50" min="1" oninput="onParamChange()" />
+              <small>Valor base único para todos os alunos</small>
+            </div>
+            <div class="field">
+              <label for="pWeekendSurchargePct">Adicional fim de semana (%)</label>
+              <input type="number" id="pWeekendSurchargePct" step="1" min="0" oninput="onParamChange()" />
+              <small>Aplicado em sábados e domingos</small>
+            </div>
+            <div class="field">
+              <label for="pPackageDiscountPct">Desconto pacote mensal antecipado (%)</label>
+              <input type="number" id="pPackageDiscountPct" step="0.5" min="0" max="80" oninput="onParamChange()" />
+              <small>Válido para pacotes fechados antecipadamente</small>
+            </div>
+            <div class="field">
+              <label for="pPackageClassesCount">Aulas incluídas no pacote mensal</label>
+              <input type="number" id="pPackageClassesCount" step="1" min="1" max="20" oninput="onParamChange()" />
+              <small>Padrão: 4 aulas mensais (50 min cada)</small>
+            </div>
+            <div class="field">
+              <label for="pReservePct">Percentual de Reserva (%)</label>
+              <input type="number" id="pReservePct" step="0.01" min="0" max="90" oninput="onParamChange()" />
+              <small>Férias, recessos, dias sem aula e imprevistos</small>
+            </div>
+            <div class="field">
+              <label for="pPrepMinutes">Tempo de preparo por aula (min)</label>
+              <input type="number" id="pPrepMinutes" step="5" min="0" oninput="onParamChange()" />
+              <small>Planejamento e correção fora de sala</small>
+            </div>
+            <div class="field">
+              <label for="pFuelPrice">Preço do combustível (R$/L)</label>
+              <input type="number" id="pFuelPrice" step="0.01" min="0" oninput="onParamChange()" />
+              <small>Ex.: R$ 6,20 / litro</small>
+            </div>
+            <div class="field">
+              <label for="pCarConsumption">Consumo médio do veículo (km/L)</label>
+              <input type="number" id="pCarConsumption" step="0.1" min="1" oninput="onParamChange()" />
+              <small>Combustível = (km ÷ km/L) × preço/L</small>
+            </div>
+            <div class="field">
+              <label for="pWearFactorPct">Desgaste / manutenção extra (%)</label>
+              <input type="number" id="pWearFactorPct" step="1" min="0" oninput="onParamChange()" />
+              <small>% adicional sobre o combustível (pneus, óleo, revisão)</small>
+            </div>
+            <div class="field">
+              <label for="pParkingDefault">Estacionamento / taxas padrão / aula (R$)</label>
+              <input type="number" id="pParkingDefault" step="0.50" min="0" oninput="onParamChange()" />
+              <small>Pode ser ajustado por aluno</small>
+            </div>
+            <div class="field">
+              <label for="pMaterialsMonthly">Materiais didáticos / mês (R$)</label>
+              <input type="number" id="pMaterialsMonthly" step="1" min="0" oninput="onParamChange()" />
+              <small>Impressões, apostilas, insumos</small>
+            </div>
+            <div class="field">
+              <label for="pSchoolHourlyRef">Referência hora-aula escola estadual (R$)</label>
+              <input type="number" id="pSchoolHourlyRef" step="1" min="0" oninput="onParamChange()" />
+              <small>Comparativo de remuneração (manhã 7h–12h30)</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Valores Brutos em Destaque (Calculados Automaticamente)</h2>
+          <div class="card-subtitle" style="margin-bottom: 14px;">Referência rápida do valor bruto a cobrar de acordo com a modalidade e o dia da semana.</div>
+          <div class="grid-4" id="tariffHighlights"></div>
+        </div>
+      </section>
+
+      <!-- ABA 2: CADASTRO DE ALUNOS -->
+      <section id="tab-students" class="panel">
+        <div class="card">
+          <h2>Cadastrar / Editar Aluno</h2>
+          <div class="card-subtitle" style="margin-bottom: 14px;">Inclua localização, distância ida e volta, horário preferencial, escolaridade, cor no calendário e análise de conteúdo programático.</div>
+
+          <form id="studentForm" onsubmit="saveStudent(event)">
+            <input type="hidden" id="stId" />
+            <div class="form-grid">
+              <div class="field">
+                <label for="stName">Nome do aluno *</label>
+                <input type="text" id="stName" required placeholder="Ex.: Lucas Silva" />
+              </div>
+              <div class="field">
+                <label for="stLevel">Nível de escolaridade *</label>
+                <select id="stLevel" required>
+                  <option value="Fundamental I">Fundamental I</option>
+                  <option value="Fundamental II">Fundamental II</option>
+                  <option value="Ensino Médio">Ensino Médio</option>
+                  <option value="Pré-Vestibular / ENEM">Pré-Vestibular / ENEM</option>
+                  <option value="Superior">Superior</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="stAddress">Bairro / Localização do aluno</label>
+                <input type="text" id="stAddress" placeholder="Ex.: Setor Sul" />
+              </div>
+              <div class="field">
+                <label for="stPreferredTime">Horário / Dias de preferência</label>
+                <input type="text" id="stPreferredTime" placeholder="Ex.: Ter/Qui 15h ou Sáb 09h" />
+              </div>
+              <div class="field">
+                <label for="stDistanceKm">Distância média ida e volta (km) *</label>
+                <input type="number" id="stDistanceKm" step="0.5" min="0" required value="20" />
+              </div>
+              <div class="field">
+                <label for="stCommuteMin">Tempo de deslocamento ida e volta (min) *</label>
+                <input type="number" id="stCommuteMin" step="5" min="0" required value="40" />
+              </div>
+              <div class="field">
+                <label for="stPlanType">Modalidade de contratação *</label>
+                <select id="stPlanType" required>
+                  <option value="single">Aula Avulsa</option>
+                  <option value="package">Pacote Mensal Antecipado (4 aulas)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="stDiagHours">Análise de conteúdo programático (horas)</label>
+                <input type="number" id="stDiagHours" step="0.5" min="0" value="1" />
+                <small>Tempo inicial para avaliar necessidades</small>
+              </div>
+              <div class="field">
+                <label for="stDiagFee">Taxa de análise de conteúdo / diagnóstico (R$)</label>
+                <input type="number" id="stDiagFee" step="5" min="0" value="0" />
+                <small>Cobrança pontual inicial (opcional)</small>
+              </div>
+              <div class="field">
+                <label for="stColor">Cor no calendário</label>
+                <input type="color" id="stColor" value="#2563eb" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="stNotes">Necessidades / Conteúdo programático</label>
+              <textarea id="stNotes" rows="2" placeholder="Ex.: Reforço de funções e geometria para prova bimestral..."></textarea>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="submit" class="btn btn-primary">Salvar aluno</button>
+              <button type="button" class="btn btn-secondary" onclick="clearStudentForm()">Limpar campos</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Alunos Cadastrados</h2>
+          <div class="card-subtitle" style="margin-bottom: 14px;">Veja o valor bruto sugerido para cada aluno e o acompanhamento do pacote de 4 aulas no mês selecionado.</div>
+          <div id="studentsContainer" class="student-list"></div>
+        </div>
+      </section>
+
+      <!-- ABA 3: CALENDÁRIO VISUAL (MENSAL E SEMANAL) -->
+      <section id="tab-calendar" class="panel">
+        <div class="card">
+          <div class="cal-controls">
+            <div>
+              <h2>Calendário Visual de Aulas (50 min)</h2>
+              <div class="card-subtitle">Cada aluno aparece na sua cor. Clique em qualquer dia para ver detalhes ou agendar aula simples ou dupla.</div>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <button class="btn btn-secondary btn-sm" onclick="changeMonth(-1)">◀ Mês anterior</button>
+              <strong id="calMonthTitle" style="min-width:140px; text-align:center;"></strong>
+              <button class="btn btn-secondary btn-sm" onclick="changeMonth(1)">Próximo mês ▶</button>
+              <button class="btn btn-secondary btn-sm" id="btnViewMonth" onclick="setCalendarMode('month')">Mensal</button>
+              <button class="btn btn-secondary btn-sm" id="btnViewWeek" onclick="setCalendarMode('week')">Semanal</button>
+            </div>
+          </div>
+
+          <div class="cal-grid" id="calendarGrid"></div>
+
+          <div class="day-detail-box" id="dayDetailPanel"></div>
+        </div>
+      </section>
+
+      <!-- ABA 4: ANÁLISE GLOBAL DE ARRECADAÇÃO -->
+      <section id="tab-analytics" class="panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Análise Global de Arrecadação</h2>
+              <div class="card-subtitle">Consolidado mensal e detalhamento por aluno considerando deslocamento, preparo, pacotes de 4 aulas e reserva.</div>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <label for="analyticsMonthInput" style="font-size:0.84rem; font-weight:600;">Mês:</label>
+              <input type="month" id="analyticsMonthInput" onchange="renderAll()" style="width:auto;" />
+            </div>
+          </div>
+
+          <div class="grid-4" id="globalKpis" style="margin-bottom: 18px;"></div>
+
+          <h3>Detalhamento por Aluno no Mês</h3>
+          <div class="table-wrap" style="margin-top: 10px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Aluno</th>
+                  <th>Modalidade</th>
+                  <th>Aulas / Pacote</th>
+                  <th>Bruto no Mês</th>
+                  <th>Custos Operac.</th>
+                  <th>Reserva Retida</th>
+                  <th>Líquido Real</th>
+                  <th>Ganho / Hora Total</th>
+                </tr>
+              </thead>
+              <tbody id="studentBreakdownBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const AUTH_USERS_KEY = "prof_precificacao_users_v2_2";
+    const SESSION_KEY = "prof_precificacao_session_v2_2";
+    const GUEST_DATA_KEY = "prof_precificacao_guest_data_v2_2";
+
+    const DEFAULT_PARAMS = {
+      baseClassPrice: 100,
+      weekendSurchargePct: 25,
+      packageDiscountPct: 10,
+      packageClassesCount: 4,
+      reservePct: 16.67,
+      prepMinutes: 20,
+      fuelPrice: 6.20,
+      carConsumption: 10,
+      wearFactorPct: 50,
+      parkingDefault: 5,
+      materialsMonthly: 120,
+      schoolHourlyRef: 35
+    };
+
+    function getDefaultWorkspace() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      return {
+        params: { ...DEFAULT_PARAMS },
+        students: [
+          {
+            id: "st-1",
+            name: "Mariana Costa",
+            level: "Ensino Médio",
+            address: "Setor Bueno",
+            preferredTime: "Ter/Qui 14h30",
+            distanceKm: 14,
+            commuteMin: 35,
+            planType: "package",
+            diagHours: 1,
+            diagFee: 0,
+            color: "#2563eb",
+            notes: "Matemática e Física para ENEM"
+          },
+          {
+            id: "st-2",
+            name: "Rafael Mendes",
+            level: "Fundamental II",
+            address: "Jardim América",
+            preferredTime: "Sábado 09h00",
+            distanceKm: 20,
+            commuteMin: 45,
+            planType: "single",
+            diagHours: 1.5,
+            diagFee: 50,
+            color: "#0d9488",
+            notes: "Reforço de português e redação"
+          }
+        ],
+        lessons: [
+          { id: "ls-1", studentId: "st-1", date: `${y}-${m}-08`, time: "14:30", isDouble: false, parking: 5 },
+          { id: "ls-2", studentId: "st-1", date: `${y}-${m}-10`, time: "14:30", isDouble: false, parking: 5 },
+          { id: "ls-3", studentId: "st-2", date: `${y}-${m}-12`, time: "09:00", isDouble: true, parking: 0 }
+        ]
+      };
+    }
+
+    let currentSession = null;
+    let state = getDefaultWorkspace();
+    let calCursor = new Date();
+    let calMode = "month";
+    let selectedDateStr = formatDateISO(new Date());
+
+    function formatDateISO(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function formatBRL(val) {
+      return Number(val || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    // --- AUTENTICAÇÃO DO PROFESSOR ---
+    function loadUsers() {
+      try {
+        return JSON.parse(localStorage.getItem(AUTH_USERS_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem(AUTH_USERS_KEY, JSON.stringify(users));
+    }
+
+    function switchAuthMode(mode) {
+      const isLogin = mode === "login";
+      document.getElementById("tabLoginMode").classList.toggle("active", isLogin);
+      document.getElementById("tabRegisterMode").classList.toggle("active", !isLogin);
+      document.getElementById("loginForm").classList.toggle("hidden", !isLogin);
+      document.getElementById("registerForm").classList.toggle("hidden", isLogin);
+      hideFeedback("loginFeedback");
+      hideFeedback("registerFeedback");
+    }
+
+    function showFeedback(elId, msg, isError) {
+      const el = document.getElementById(elId);
+      el.textContent = msg;
+      el.className = `status-msg ${isError ? "status-err" : "status-ok"}`;
+    }
+
+    function hideFeedback(elId) {
+      const el = document.getElementById(elId);
+      el.className = "status-msg hidden";
+      el.textContent = "";
+    }
+
+    function handleRegisterSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById("regName").value.trim();
+      const email = document.getElementById("regEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("regPassword").value;
+      const confirm = document.getElementById("regPasswordConfirm").value;
+
+      if (pass !== confirm) {
+        showFeedback("registerFeedback", "As senhas não conferem.", true);
+        return;
+      }
+
+      const users = loadUsers();
+      if (users.some(u => u.email === email)) {
+        showFeedback("registerFeedback", "Já existe um cadastro com este e-mail. Use a aba Entrar.", true);
+        return;
+      }
+
+      const newUser = {
+        id: "prof-" + Date.now(),
+        name,
+        email,
+        password: btoa(unescape(encodeURIComponent(pass))),
+        workspace: getDefaultWorkspace()
+      };
+
+      users.push(newUser);
+      saveUsers(users);
+      activateSession({ type: "registered", userId: newUser.id, name: newUser.name, email: newUser.email });
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("loginPassword").value;
+      const encoded = btoa(unescape(encodeURIComponent(pass)));
+
+      const users = loadUsers();
+      const found = users.find(u => u.email === email && u.password === encoded);
+      if (!found) {
+        showFeedback("loginFeedback", "E-mail ou senha inválidos.", true);
+        return;
+      }
+
+      activateSession({ type: "registered", userId: found.id, name: found.name, email: found.email });
+    }
+
+    function enterGuestMode() {
+      activateSession({ type: "guest", name: "Modo Teste Local", email: "sem login" });
+    }
+
+    function activateSession(session) {
+      currentSession = session;
+      localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+
+      if (session.type === "guest") {
+        try {
+          state = JSON.parse(localStorage.getItem(GUEST_DATA_KEY)) || getDefaultWorkspace();
+        } catch {
+          state = getDefaultWorkspace();
+        }
+      } else {
+        const users = loadUsers();
+        const u = users.find(item => item.id === session.userId);
+        state = u && u.workspace ? u.workspace : getDefaultWorkspace();
+      }
+
+      state.params = { ...DEFAULT_PARAMS, ...(state.params || {}) };
+
+      document.getElementById("authView").classList.add("hidden");
+      document.getElementById("appView").classList.remove("hidden");
+      document.getElementById("currentUserBadge").textContent =
+        session.type === "guest" ? `${session.name}` : `${session.name} (${session.email})`;
+
+      const analyticsMonthEl = document.getElementById("analyticsMonthInput");
+      if (!analyticsMonthEl.value) {
+        analyticsMonthEl.value = formatDateISO(new Date()).slice(0, 7);
+      }
+
+      syncParamsToInputs();
+      renderAll();
+    }
+
+    function logoutProfessor() {
+      persistWorkspace();
+      currentSession = null;
+      localStorage.removeItem(SESSION_KEY);
+      document.getElementById("appView").classList.add("hidden");
+      document.getElementById("authView").classList.remove("hidden");
+      switchAuthMode("login");
+    }
+
+    function persistWorkspace() {
+      if (!currentSession) return;
+      if (currentSession.type === "guest") {
+        localStorage.setItem(GUEST_DATA_KEY, JSON.stringify(state));
+      } else {
+        const users = loadUsers();
+        const idx = users.findIndex(u => u.id === currentSession.userId);
+        if (idx !== -1) {
+          users[idx].workspace = state;
+          saveUsers(users);
+        }
+      }
+    }
+
+    // --- NAVEGAÇÃO DE ABAS ---
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".panel").forEach(panel => {
+        panel.classList.toggle("active", panel.id === `tab-${tabName}`);
+      });
+      if (tabName === "calendar" || tabName === "analytics" || tabName === "students") {
+        renderAll();
+      }
+    }
+
+    // --- PARÂMETROS E CÁLCULOS ---
+    function syncParamsToInputs() {
+      const p = state.params;
+      document.getElementById("pBaseClassPrice").value = p.baseClassPrice;
+      document.getElementById("pWeekendSurchargePct").value = p.weekendSurchargePct;
+      document.getElementById("pPackageDiscountPct").value = p.packageDiscountPct;
+      document.getElementById("pPackageClassesCount").value = p.packageClassesCount;
+      document.getElementById("pReservePct").value = p.reservePct;
+      document.getElementById("pPrepMinutes").value = p.prepMinutes;
+      document.getElementById("pFuelPrice").value = p.fuelPrice;
+      document.getElementById("pCarConsumption").value = p.carConsumption;
+      document.getElementById("pWearFactorPct").value = p.wearFactorPct;
+      document.getElementById("pParkingDefault").value = p.parkingDefault;
+      document.getElementById("pMaterialsMonthly").value = p.materialsMonthly;
+      document.getElementById("pSchoolHourlyRef").value = p.schoolHourlyRef;
+    }
+
+    function onParamChange() {
+      const p = state.params;
+      p.baseClassPrice = Math.max(0, Number(document.getElementById("pBaseClassPrice").value) || 0);
+      p.weekendSurchargePct = Math.max(0, Number(document.getElementById("pWeekendSurchargePct").value) || 0);
+      p.packageDiscountPct = Math.min(80, Math.max(0, Number(document.getElementById("pPackageDiscountPct").value) || 0));
+      p.packageClassesCount = Math.max(1, Math.round(Number(document.getElementById("pPackageClassesCount").value) || 4));
+      p.reservePct = Math.min(90, Math.max(0, Number(document.getElementById("pReservePct").value) || 0));
+      p.prepMinutes = Math.max(0, Number(document.getElementById("pPrepMinutes").value) || 0);
+      p.fuelPrice = Math.max(0, Number(document.getElementById("pFuelPrice").value) || 0);
+      p.carConsumption = Math.max(0.1, Number(document.getElementById("pCarConsumption").value) || 1);
+      p.wearFactorPct = Math.max(0, Number(document.getElementById("pWearFactorPct").value) || 0);
+      p.parkingDefault = Math.max(0, Number(document.getElementById("pParkingDefault").value) || 0);
+      p.materialsMonthly = Math.max(0, Number(document.getElementById("pMaterialsMonthly").value) || 0);
+      p.schoolHourlyRef = Math.max(0, Number(document.getElementById("pSchoolHourlyRef").value) || 0);
+
+      persistWorkspace();
+      renderTariffHighlights();
+      renderStudents();
+      renderCalendar();
+      renderAnalytics();
+    }
+
+    function resetParamsToDefault() {
+      state.params = { ...DEFAULT_PARAMS };
+      persistWorkspace();
+      syncParamsToInputs();
+      renderAll();
+    }
+
+    function isWeekendDate(dateStr) {
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const dow = new Date(y, m - 1, d).getDay();
+      return dow === 0 || dow === 6;
+    }
+
+    function getUnitGrossPrice(planType, weekend) {
+      const p = state.params;
+      let price = p.baseClassPrice;
+      if (planType === "package") {
+        price = price * (1 - p.packageDiscountPct / 100);
+      }
+      if (weekend) {
+        price = price * (1 + p.weekendSurchargePct / 100);
+      }
+      return price;
+    }
+
+    function getCostPerKm() {
+      const p = state.params;
+      const fuelPerKm = p.fuelPrice / p.carConsumption;
+      return fuelPerKm * (1 + p.wearFactorPct / 100);
+    }
+
+    function renderTariffHighlights() {
+      const p = state.params;
+      const singleWeekday = getUnitGrossPrice("single", false);
+      const singleWeekend = getUnitGrossPrice("single", true);
+      const pkgUnitWeekday = getUnitGrossPrice("package", false);
+      const pkgTotalWeekday = pkgUnitWeekday * p.packageClassesCount;
+      const pkgUnitWeekend = getUnitGrossPrice("package", true);
+
+      document.getElementById("tariffHighlights").innerHTML = `
+        <div class="tariff-box">
+          <div class="t-title">Aula Avulsa (Dia Útil)</div>
+          <div class="t-price">${formatBRL(singleWeekday)}</div>
+          <div class="t-sub">Hora-aula de 50 min • Dupla: ${formatBRL(singleWeekday * 2)}</div>
+        </div>
+        <div class="tariff-box">
+          <div class="t-title">Aula Avulsa (Fim de Semana)</div>
+          <div class="t-price">${formatBRL(singleWeekend)}</div>
+          <div class="t-sub">+${p.weekendSurchargePct}% de adicional • Dupla: ${formatBRL(singleWeekend * 2)}</div>
+        </div>
+        <div class="tariff-box">
+          <div class="t-title">Pacote Mensal (${p.packageClassesCount} aulas)</div>
+          <div class="t-price">${formatBRL(pkgTotalWeekday)}</div>
+          <div class="t-sub">${formatBRL(pkgUnitWeekday)}/aula (-${p.packageDiscountPct}% antecipado)</div>
+        </div>
+        <div class="tariff-box">
+          <div class="t-title">Pacote / Aula (Fim de Semana)</div>
+          <div class="t-price">${formatBRL(pkgUnitWeekend)}</div>
+          <div class="t-sub">Reserva retida: ${p.reservePct}% por aula</div>
+        </div>
+      `;
+    }
+
+    // --- ALUNOS ---
+    function saveStudent(e) {
+      e.preventDefault();
+      const idInput = document.getElementById("stId").value;
+      const studentObj = {
+        id: idInput || "st-" + Date.now(),
+        name: document.getElementById("stName").value.trim(),
+        level: document.getElementById("stLevel").value,
+        address: document.getElementById("stAddress").value.trim(),
+        preferredTime: document.getElementById("stPreferredTime").value.trim(),
+        distanceKm: Math.max(0, Number(document.getElementById("stDistanceKm").value) || 0),
+        commuteMin: Math.max(0, Number(document.getElementById("stCommuteMin").value) || 0),
+        planType: document.getElementById("stPlanType").value,
+        diagHours: Math.max(0, Number(document.getElementById("stDiagHours").value) || 0),
+        diagFee: Math.max(0, Number(document.getElementById("stDiagFee").value) || 0),
+        color: document.getElementById("stColor").value || "#2563eb",
+        notes: document.getElementById("stNotes").value.trim()
+      };
+
+      const existingIdx = state.students.findIndex(s => s.id === studentObj.id);
+      if (existingIdx >= 0) {
+        state.students[existingIdx] = studentObj;
+      } else {
+        state.students.push(studentObj);
+      }
+
+      persistWorkspace();
+      clearStudentForm();
+      renderStudents();
+      renderCalendar();
+      renderAnalytics();
+    }
+
+    function editStudent(id) {
+      const st = state.students.find(s => s.id === id);
+      if (!st) return;
+      document.getElementById("stId").value = st.id;
+      document.getElementById("stName").value = st.name;
+      document.getElementById("stLevel").value = st.level;
+      document.getElementById("stAddress").value = st.address || "";
+      document.getElementById("stPreferredTime").value = st.preferredTime || "";
+      document.getElementById("stDistanceKm").value = st.distanceKm;
+      document.getElementById("stCommuteMin").value = st.commuteMin;
+      document.getElementById("stPlanType").value = st.planType;
+      document.getElementById("stDiagHours").value = st.diagHours || 0;
+      document.getElementById("stDiagFee").value = st.diagFee || 0;
+      document.getElementById("stColor").value = st.color || "#2563eb";
+      document.getElementById("stNotes").value = st.notes || "";
+      switchTab("students");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function deleteStudent(id) {
+      state.students = state.students.filter(s => s.id !== id);
+      state.lessons = state.lessons.filter(l => l.studentId !== id);
+      persistWorkspace();
+      renderAll();
+    }
+
+    function clearStudentForm() {
+      document.getElementById("studentForm").reset();
+      document.getElementById("stId").value = "";
+      document.getElementById("stColor").value = "#2563eb";
+      document.getElementById("stDistanceKm").value = "20";
+      document.getElementById("stCommuteMin").value = "40";
+    }
+
+    function getStudentMonthClassUnits(studentId, monthStr) {
+      return state.lessons
+        .filter(l => l.studentId === studentId && l.date.startsWith(monthStr))
+        .reduce((acc, l) => acc + (l.isDouble ? 2 : 1), 0);
+    }
+
+    function renderStudents() {
+      const container = document.getElementById("studentsContainer");
+      const activeMonth = document.getElementById("analyticsMonthInput").value || formatDateISO(new Date()).slice(0, 7);
+      const pkgSize = state.params.packageClassesCount;
+
+      if (!state.students.length) {
+        container.innerHTML = `<p class="card-subtitle">Nenhum aluno cadastrado ainda. Use o formulário acima para adicionar.</p>`;
+        return;
+      }
+
+      container.innerHTML = state.students.map(st => {
+        const unitBase = getUnitGrossPrice(st.planType, false);
+        const unitWknd = getUnitGrossPrice(st.planType, true);
+        const bookedUnits = getStudentMonthClassUnits(st.id, activeMonth);
+
+        const priceSummary = st.planType === "package"
+          ? `Pacote (${pkgSize} aulas): <strong>${formatBRL(unitBase * pkgSize)}</strong> (${formatBRL(unitBase)}/aula • FDS: ${formatBRL(unitWknd)}/aula)`
+          : `Avulsa: <strong>${formatBRL(unitBase)}</strong>/aula • FDS: <strong>${formatBRL(unitWknd)}</strong>/aula`;
+
+        return `
+          <div class="student-card" style="border-left-color: ${st.color}">
+            <div class="student-top">
+              <div>
+                <div class="student-name">${escapeHtml(st.name)}</div>
+                <div class="student-meta">${escapeHtml(st.level)}${st.address ? " • " + escapeHtml(st.address) : ""}</div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button class="btn btn-secondary btn-sm" onclick="editStudent('${st.id}')">Editar</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteStudent('${st.id}')">Excluir</button>
+              </div>
+            </div>
+            <div class="student-meta" style="margin-top:8px;">
+              Ida/volta: <strong>${st.distanceKm} km</strong> (${st.commuteMin} min)
+              ${st.preferredTime ? ` • Pref.: ${escapeHtml(st.preferredTime)}` : ""}
+            </div>
+            <div class="student-meta" style="margin-top:4px;">${priceSummary}</div>
+            ${st.notes ? `<div class="student-meta" style="margin-top:4px; font-style:italic;">"${escapeHtml(st.notes)}"</div>` : ""}
+            <div>
+              <span class="pill ${st.planType === "package" ? "pill-package" : "pill-single"}">
+                ${st.planType === "package" ? `Pacote ${bookedUnits}/${pkgSize} aulas no mês` : `Avulsa (${bookedUnits} aula(s) no mês)`}
+              </span>
+              ${(st.diagHours > 0 || st.diagFee > 0) ? `<span class="pill pill-diag">Diagnóstico: ${st.diagHours}h${st.diagFee > 0 ? " • " + formatBRL(st.diagFee) : ""}</span>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // --- CALENDÁRIO VISUAL ---
+    function changeMonth(delta) {
+      calCursor = new Date(calCursor.getFullYear(), calCursor.getMonth() + delta, 1);
+      renderCalendar();
+    }
+
+    function setCalendarMode(mode) {
+      calMode = mode;
+      document.getElementById("btnViewMonth").classList.toggle("btn-primary", mode === "month");
+      document.getElementById("btnViewMonth").classList.toggle("btn-secondary", mode !== "month");
+      document.getElementById("btnViewWeek").classList.toggle("btn-primary", mode === "week");
+      document.getElementById("btnViewWeek").classList.toggle("btn-secondary", mode !== "week");
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      const year = calCursor.getFullYear();
+      const month = calCursor.getMonth();
+      const monthLabel = calCursor.toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+      document.getElementById("calMonthTitle").textContent = monthLabel.charAt(0).toUpperCase() + monthLabel.slice(1);
+
+      const dows = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+      let html = dows.map(d => `<div class="cal-dow">${d}</div>`).join("");
+
+      let daysToRender = [];
+      if (calMode === "month") {
+        const firstDayOfMonth = new Date(year, month, 1).getDay();
+        const totalDays = new Date(year, month + 1, 0).getDate();
+        for (let i = 0; i < firstDayOfMonth; i++) {
+          daysToRender.push(null);
+        }
+        for (let d = 1; d <= totalDays; d++) {
+          daysToRender.push(new Date(year, month, d));
+        }
+      } else {
+        const base = new Date(selectedDateStr + "T12:00:00");
+        const startOfWeek = new Date(base);
+        startOfWeek.setDate(base.getDate() - base.getDay());
+        for (let i = 0; i < 7; i++) {
+          const item = new Date(startOfWeek);
+          item.setDate(startOfWeek.getDate() + i);
+          daysToRender.push(item);
+        }
+      }
+
+      html += daysToRender.map(dateObj => {
+        if (!dateObj) {
+          return `<div class="cal-day empty"></div>`;
+        }
+        const iso = formatDateISO(dateObj);
+        const weekend = isWeekendDate(iso);
+        const isSelected = iso === selectedDateStr;
+        const dayLessons = state.lessons
+          .filter(l => l.date === iso)
+          .sort((a, b) => (a.time || "").localeCompare(b.time || ""));
+
+        const chips = dayLessons.map(ls => {
+          const st = state.students.find(s => s.id === ls.studentId);
+          const color = st ? st.color : "#475569";
+          const name = st ? st.name : "Aluno";
+          const tag = ls.isDouble ? " (2x)" : "";
+          return `<div class="event-chip" style="background:${color}" title="${escapeHtml(ls.time + " - " + name + tag)}">${escapeHtml(ls.time)} ${escapeHtml(name)}${tag}</div>`;
+        }).join("");
+
+        return `
+          <div class="cal-day ${weekend ? "weekend" : ""} ${isSelected ? "selected" : ""}" onclick="selectCalendarDay('${iso}')">
+            <div class="cal-day-num">
+              <span>${dateObj.getDate()}</span>
+              ${weekend ? `<span style="font-size:0.65rem; color:var(--warn);">FDS</span>` : ""}
+            </div>
+            ${chips}
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("calendarGrid").innerHTML = html;
+      renderDayDetailPanel();
+    }
+
+    function selectCalendarDay(iso) {
+      selectedDateStr = iso;
+      renderCalendar();
+    }
+
+    function renderDayDetailPanel() {
+      const panel = document.getElementById("dayDetailPanel");
+      const [y, m, d] = selectedDateStr.split("-").map(Number);
+      const niceDate = new Date(y, m - 1, d).toLocaleDateString("pt-BR", { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric" });
+      const weekend = isWeekendDate(selectedDateStr);
+      const dayLessons = state.lessons.filter(l => l.date === selectedDateStr);
+
+      const studentOptions = state.students.map(s =>
+        `<option value="${s.id}">${escapeHtml(s.name)} (${s.planType === "package" ? "Pacote" : "Avulsa"})</option>`
+      ).join("");
+
+      const listHtml = dayLessons.length
+        ? dayLessons.map(ls => {
+            const st = state.students.find(s => s.id === ls.studentId);
+            const gross = calcLessonGross(ls, st);
+            return `
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px; background:#fff; border:1px solid var(--border); border-radius:8px; margin-bottom:8px;">
+                <div>
+                  <strong style="color:${st ? st.color : "#0f172a"}">● ${escapeHtml(st ? st.name : "Aluno")}</strong>
+                  — ${escapeHtml(ls.time)} ${ls.isDouble ? "<strong>(Aula Dupla • 100 min)</strong>" : "(Aula Simples • 50 min)"}
+                  <span style="font-size:0.82rem; color:var(--muted);">• Estac.: ${formatBRL(ls.parking)} • Ref. Aula: ${formatBRL(gross)}</span>
+                </div>
+                <button class="btn btn-danger btn-sm" onclick="removeLesson('${ls.id}')">Remover</button>
+              </div>
+            `;
+          }).join("")
+        : `<p class="card-subtitle" style="margin-bottom:10px;">Nenhuma aula agendada neste dia.</p>`;
+
+      panel.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <div>
+            <strong>${niceDate.charAt(0).toUpperCase() + niceDate.slice(1)}</strong>
+            ${weekend ? `<span class="pill pill-diag" style="margin-left:8px;">Adicional Fim de Semana (+${state.params.weekendSurchargePct}%)</span>` : ""}
+          </div>
+        </div>
+        ${listHtml}
+        ${state.students.length ? `
+          <form onsubmit="addLessonToSelectedDay(event)" class="form-grid" style="align-items:end; margin-top:8px;">
+            <div class="field" style="margin-bottom:0;">
+              <label for="newLsStudent">Aluno</label>
+              <select id="newLsStudent" required>${studentOptions}</select>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="newLsTime">Horário</label>
+              <input type="time" id="newLsTime" value="15:00" required />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="newLsDouble">Formato da aula</label>
+              <select id="newLsDouble">
+                <option value="false">Aula Simples (1x • 50 min)</option>
+                <option value="true">Aula Dupla seguida (2x • 100 min)</option>
+              </select>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="newLsParking">Estacionamento / taxa (R$)</label>
+              <input type="number" id="newLsParking" step="0.5" min="0" value="${state.params.parkingDefault}" />
+            </div>
+            <div>
+              <button type="submit" class="btn btn-primary btn-full">+ Agendar neste dia</button>
+            </div>
+          </form>
+        ` : `<p class="card-subtitle">Cadastre um aluno na aba <strong>2. Cadastro de Alunos</strong> para agendar aulas.</p>`}
+      `;
+    }
+
+    function addLessonToSelectedDay(e) {
+      e.preventDefault();
+      const lesson = {
+        id: "ls-" + Date.now(),
+        studentId: document.getElementById("newLsStudent").value,
+        date: selectedDateStr,
+        time: document.getElementById("newLsTime").value,
+        isDouble: document.getElementById("newLsDouble").value === "true",
+        parking: Math.max(0, Number(document.getElementById("newLsParking").value) || 0)
+      };
+      state.lessons.push(lesson);
+      persistWorkspace();
+      renderCalendar();
+      renderStudents();
+      renderAnalytics();
+    }
+
+    function removeLesson(id) {
+      state.lessons = state.lessons.filter(l => l.id !== id);
+      persistWorkspace();
+      renderCalendar();
+      renderStudents();
+      renderAnalytics();
+    }
+
+    // --- ANÁLISE GLOBAL DE ARRECADAÇÃO ---
+    function calcLessonGross(lesson, student) {
+      const weekend = isWeekendDate(lesson.date);
+      const planType = student ? student.planType : "single";
+      const unitPrice = getUnitGrossPrice(planType, weekend);
+      return unitPrice * (lesson.isDouble ? 2 : 1);
+    }
+
+    function calcLessonOperationalCost(lesson, student) {
+      const dist = student ? student.distanceKm : 0;
+      const vehicleCost = dist * getCostPerKm();
+      const parking = Number(lesson.parking) || 0;
+      return vehicleCost + parking;
+    }
+
+    function calcLessonTotalHours(lesson, student) {
+      const p = state.params;
+      const units = lesson.isDouble ? 2 : 1;
+      const classHours = (50 * units) / 60;
+      const prepHours = (p.prepMinutes * units) / 60;
+      const commuteHours = (student ? student.commuteMin : 0) / 60;
+      return classHours + prepHours + commuteHours;
+    }
+
+    function renderAnalytics() {
+      const monthStr = document.getElementById("analyticsMonthInput").value || formatDateISO(new Date()).slice(0, 7);
+      const p = state.params;
+      const pkgSize = p.packageClassesCount;
+
+      let totalGross = 0;
+      let totalOpCosts = 0;
+      let totalReserve = 0;
+      let totalHours = 0;
+
+      const rowsHtml = state.students.map(st => {
+        const stLessons = state.lessons.filter(l => l.studentId === st.id && l.date.startsWith(monthStr));
+        const bookedUnits = stLessons.reduce((sum, l) => sum + (l.isDouble ? 2 : 1), 0);
+
+        let stGross = 0;
+        let stOpCost = 0;
+        let stHours = 0;
+
+        stLessons.forEach(ls => {
+          stGross += calcLessonGross(ls, st);
+          stOpCost += calcLessonOperationalCost(ls, st);
+          stHours += calcLessonTotalHours(ls, st);
+        });
+
+        if (st.planType === "package") {
+          const basePkgPrice = getUnitGrossPrice("package", false) * pkgSize;
+          if (bookedUnits <= pkgSize) {
+            stGross = basePkgPrice;
+          } else {
+            const extraUnits = bookedUnits - pkgSize;
+            stGross = basePkgPrice + (extraUnits * getUnitGrossPrice("package", false));
+          }
+        }
+
+        const stReserve = stGross * (p.reservePct / 100);
+        const stNet = stGross - stOpCost - stReserve;
+        const stHourlyReal = stHours > 0 ? stNet / stHours : 0;
+
+        totalGross += stGross;
+        totalOpCosts += stOpCost;
+        totalReserve += stReserve;
+        totalHours += stHours;
+
+        return `
+          <tr>
+            <td><strong style="color:${st.color}">● ${escapeHtml(st.name)}</strong></td>
+            <td>${st.planType === "package" ? "Pacote Mensal" : "Avulsa"}</td>
+            <td>${bookedUnits}${st.planType === "package" ? ` / ${pkgSize}` : ""}</td>
+            <td>${formatBRL(stGross)}</td>
+            <td>${formatBRL(stOpCost)}</td>
+            <td>${formatBRL(stReserve)}</td>
+            <td><strong>${formatBRL(stNet)}</strong></td>
+            <td>${stHours > 0 ? `${formatBRL(stHourlyReal)}/h` : "—"}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const finalNet = totalGross - totalOpCosts - totalReserve - p.materialsMonthly;
+      const globalHourlyReal = totalHours > 0 ? finalNet / totalHours : 0;
+
+      document.getElementById("globalKpis").innerHTML = `
+        <div class="kpi highlight">
+          <div class="label">Arrecadação Bruta (${monthStr})</div>
+          <div class="value">${formatBRL(totalGross)}</div>
+          <div class="hint">Pacotes + aulas no mês</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Custos + Reserva (${p.reservePct}%)</div>
+          <div class="value">${formatBRL(totalOpCosts + totalReserve + p.materialsMonthly)}</div>
+          <div class="hint">Deslocamento, materiais e reserva</div>
+        </div>
+        <div class="kpi accent">
+          <div class="label">Ganho Líquido Real</div>
+          <div class="value">${formatBRL(finalNet)}</div>
+          <div class="hint">Após custos e reserva</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Ganho Real / Hora Total</div>
+          <div class="value">${totalHours > 0 ? formatBRL(globalHourlyReal) : "R$ 0,00"}</div>
+          <div class="hint">Ref. escola estadual: ${formatBRL(p.schoolHourlyRef)}/h</div>
+        </div>
+      `;
+
+      document.getElementById("studentBreakdownBody").innerHTML = rowsHtml || `
+        <tr><td colspan="8" style="text-align:center; color:var(--muted);">Sem dados para o mês selecionado.</td></tr>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderAll() {
+      renderTariffHighlights();
+      renderStudents();
+      renderCalendar();
+      renderAnalytics();
+    }
+
+    (function init() {
+      try {
+        const savedSession = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+        if (savedSession) {
+          activateSession(savedSession);
+        }
+      } catch {
+        // Mantém tela de login visível
+      }
+    })();
+  </script>
+</body>
+</html>
