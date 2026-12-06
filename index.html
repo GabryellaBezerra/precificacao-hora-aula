@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Precificação & Agenda — Professor Particular Domiciliar (v2.2)</title>
+  <title>Precificação & Agenda — Professor Particular Domiciliar (v2.4)</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -134,7 +135,7 @@
     }
 
     .header-inner {
-      max-width: 1260px;
+      max-width: 1280px;
       margin: 0 auto;
       padding: 14px 20px;
       display: flex;
@@ -176,7 +177,7 @@
     }
 
     .container {
-      max-width: 1260px;
+      max-width: 1280px;
       margin: 22px auto;
       padding: 0 20px;
     }
@@ -215,8 +216,8 @@
 
     /* Cards & Grid */
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
     .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; }
 
     .card {
       background: var(--surface);
@@ -239,8 +240,80 @@
     .card h2 { font-size: 1.05rem; font-weight: 700; }
     .card-subtitle { font-size: 0.84rem; color: var(--muted); margin-top: 2px; }
 
-    /* KPI Cards */
+    /* KPI Cards & Detalhes sob demanda */
     .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .kpi:hover { border-color: #94a3b8; }
+    .kpi.selected-kpi { outline: 2px solid var(--primary); }
+
+    .kpi-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .kpi .label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .info-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--primary);
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .info-btn:hover { background: var(--primary-soft); }
+
+    .kpi .value { font-size: 1.38rem; font-weight: 800; margin: 4px 0; color: var(--text); cursor: pointer; }
+    .kpi .hint { font-size: 0.76rem; color: var(--muted); cursor: pointer; }
+    .kpi.highlight { border-left: 4px solid var(--primary); background: var(--primary-soft); }
+    .kpi.accent { border-left: 4px solid var(--accent); background: var(--accent-soft); }
+    .kpi.warn { border-left: 4px solid var(--warn); background: var(--warn-soft); }
+
+    .detail-popover {
+      background: var(--surface-alt);
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 0.86rem;
+      color: #1e293b;
+    }
+
+    .detail-popover-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .chart-box {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -248,11 +321,18 @@
       box-shadow: var(--shadow);
     }
 
-    .kpi .label { font-size: 0.78rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
-    .kpi .value { font-size: 1.45rem; font-weight: 800; margin: 4px 0; color: var(--text); }
-    .kpi .hint { font-size: 0.78rem; color: var(--muted); }
-    .kpi.highlight { border-left: 4px solid var(--primary); background: var(--primary-soft); }
-    .kpi.accent { border-left: 4px solid var(--accent); background: var(--accent-soft); }
+    .chart-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .chart-canvas-wrap {
+      position: relative;
+      height: 250px;
+      width: 100%;
+    }
 
     /* Form Controls */
     .form-grid {
@@ -423,15 +503,21 @@
 
     /* Tables */
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
     th, td {
-      padding: 10px 12px;
+      padding: 10px 11px;
       border-bottom: 1px solid var(--border);
       text-align: left;
       white-space: nowrap;
     }
     th { background: var(--surface-alt); font-weight: 700; color: #334155; }
     tr:hover td { background: #f8fafc; }
+
+    .col-highlight {
+      background: #eff6ff;
+      color: var(--primary);
+      font-weight: 700;
+    }
 
     .status-msg {
       font-size: 0.84rem;
@@ -466,7 +552,6 @@
         <button type="button" class="auth-tab" id="tabRegisterMode" onclick="switchAuthMode('register')">Cadastrar Login</button>
       </div>
 
-      <!-- Formulário de Login -->
       <form id="loginForm" onsubmit="handleLoginSubmit(event)">
         <div class="field">
           <label for="loginEmail">E-mail do professor</label>
@@ -480,7 +565,6 @@
         <div id="loginFeedback" class="status-msg hidden"></div>
       </form>
 
-      <!-- Formulário de Cadastro de Novo Login -->
       <form id="registerForm" class="hidden" onsubmit="handleRegisterSubmit(event)">
         <div class="field">
           <label for="regName">Nome completo do professor</label>
@@ -514,7 +598,7 @@
     <header>
       <div class="header-inner">
         <div class="brand">
-          <div class="brand-badge">v2.2</div>
+          <div class="brand-badge">v2.4</div>
           <div>
             <h1>Precificação & Agenda Domiciliar</h1>
             <p>Hora-aula de 50 min • Renda extra • Pacotes de 4 aulas mensais</p>
@@ -725,7 +809,7 @@
           <div class="card-header">
             <div>
               <h2>Análise Global de Arrecadação</h2>
-              <div class="card-subtitle">Consolidado mensal e detalhamento por aluno considerando deslocamento, preparo, pacotes de 4 aulas e reserva.</div>
+              <div class="card-subtitle">Clique em <strong>?</strong> ou em qualquer cartão para ver o detalhamento do cálculo.</div>
             </div>
             <div style="display:flex; gap:8px; align-items:center;">
               <label for="analyticsMonthInput" style="font-size:0.84rem; font-weight:600;">Mês:</label>
@@ -733,10 +817,26 @@
             </div>
           </div>
 
-          <div class="grid-4" id="globalKpis" style="margin-bottom: 18px;"></div>
+          <div class="grid-5" id="globalKpis" style="margin-bottom: 12px;"></div>
+          <div id="kpiDetailBox" class="detail-popover hidden"></div>
+
+          <div class="grid-2" style="margin-bottom: 18px;">
+            <div class="chart-box">
+              <div class="chart-title">Composição do Mês (R$)</div>
+              <div class="chart-canvas-wrap">
+                <canvas id="monthCompositionChart"></canvas>
+              </div>
+            </div>
+            <div class="chart-box">
+              <div class="chart-title">Composição por Aluno: Bruto vs. Completo (R$)</div>
+              <div class="chart-canvas-wrap">
+                <canvas id="studentCompositionChart"></canvas>
+              </div>
+            </div>
+          </div>
 
           <h3>Detalhamento por Aluno no Mês</h3>
-          <div class="table-wrap" style="margin-top: 10px;">
+          <div class="table-wrap" style="margin-top: 12px;">
             <table>
               <thead>
                 <tr>
@@ -745,8 +845,11 @@
                   <th>Aulas / Pacote</th>
                   <th>Bruto no Mês</th>
                   <th>Custos Operac.</th>
+                  <th class="col-highlight">Bruto + Custos (Completo)</th>
+                  <th class="col-highlight">Aula Completo (÷ Pacote)</th>
                   <th>Reserva Retida</th>
                   <th>Líquido Real</th>
+                  <th>Rendimento / Aula</th>
                   <th>Ganho / Hora Total</th>
                 </tr>
               </thead>
@@ -827,6 +930,10 @@
     let calCursor = new Date();
     let calMode = "month";
     let selectedDateStr = formatDateISO(new Date());
+    let activeKpiKey = null;
+    let latestAnalyticsMetrics = null;
+    let monthChartInstance = null;
+    let studentChartInstance = null;
 
     function formatDateISO(d) {
       const y = d.getFullYear();
@@ -1390,7 +1497,7 @@
       renderAnalytics();
     }
 
-    // --- ANÁLISE GLOBAL DE ARRECADAÇÃO ---
+    // --- ANÁLISE GLOBAL, DETALHES SOB DEMANDA E GRÁFICOS ---
     function calcLessonGross(lesson, student) {
       const weekend = isWeekendDate(lesson.date);
       const planType = student ? student.planType : "single";
@@ -1414,6 +1521,57 @@
       return classHours + prepHours + commuteHours;
     }
 
+    function toggleKpiDetail(key) {
+      activeKpiKey = activeKpiKey === key ? null : key;
+      renderKpiDetailBox();
+      document.querySelectorAll("#globalKpis .kpi").forEach(card => {
+        card.classList.toggle("selected-kpi", card.dataset.kpi === activeKpiKey);
+      });
+    }
+
+    function renderKpiDetailBox() {
+      const box = document.getElementById("kpiDetailBox");
+      const m = latestAnalyticsMetrics;
+      if (!activeKpiKey || !m) {
+        box.classList.add("hidden");
+        box.innerHTML = "";
+        return;
+      }
+
+      const explanations = {
+        gross: {
+          title: "O que é a Arrecadação Bruta?",
+          text: `Soma das mensalidades de pacotes fechados no mês (com desconto antecipado já aplicado) mais eventuais aulas avulsas ou extras. Total atual: ${formatBRL(m.totalGross)}.`
+        },
+        complete: {
+          title: "O que é o Bruto + Custos Operacionais?",
+          text: `Soma do valor bruto cobrado (${formatBRL(m.totalGross)}) com os custos de deslocamento e taxas das aulas (${formatBRL(m.totalOpCosts)}), chegando a ${formatBRL(m.globalGrossPlusOp)}. Dividido pelas ${m.totalClassUnits} aulas de referência, equivale a ${formatBRL(m.globalCompletePerClass)}/aula.`
+        },
+        deductions: {
+          title: "O que entra em Custos + Reserva?",
+          text: `Reúne deslocamento e estacionamento (${formatBRL(m.totalOpCosts)}), materiais didáticos do mês (${formatBRL(m.materialsMonthly)}) e a reserva de ${m.reservePct}% sobre o bruto (${formatBRL(m.totalReserve)}) para férias, recessos e imprevistos.`
+        },
+        net: {
+          title: "O que é o Ganho Líquido Real e como o ganho por aula é contabilizado?",
+          text: `É o valor livre que sobra no mês após descontar custos operacionais, materiais do mês e a reserva: ${formatBRL(m.totalGross)} − ${formatBRL(m.totalOpCosts)} − ${formatBRL(m.materialsMonthly)} − ${formatBRL(m.totalReserve)} = ${formatBRL(m.finalNet)}. Dividido pelo total de aulas (${m.totalClassUnits}), cada hora-aula rende ${formatBRL(m.globalNetPerClass)} líquidos.`
+        },
+        hourly: {
+          title: "Como é calculado o Ganho Real / Hora Total?",
+          text: `Divide o Ganho Líquido Real (${formatBRL(m.finalNet)}) pelo tempo total dedicado às aulas no mês (${m.totalHours.toFixed(1)}h, somando 50 min de aula + tempo de preparo + deslocamento ida e volta), resultando em ${formatBRL(m.globalHourlyReal)}/h.`
+        }
+      };
+
+      const item = explanations[activeKpiKey];
+      box.classList.remove("hidden");
+      box.innerHTML = `
+        <div class="detail-popover-head">
+          <span>${item.title}</span>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="toggleKpiDetail('${activeKpiKey}')">Fechar</button>
+        </div>
+        <p>${item.text}</p>
+      `;
+    }
+
     function renderAnalytics() {
       const monthStr = document.getElementById("analyticsMonthInput").value || formatDateISO(new Date()).slice(0, 7);
       const p = state.params;
@@ -1423,6 +1581,9 @@
       let totalOpCosts = 0;
       let totalReserve = 0;
       let totalHours = 0;
+      let totalClassUnits = 0;
+
+      const studentChartRows = [];
 
       const rowsHtml = state.students.map(st => {
         const stLessons = state.lessons.filter(l => l.studentId === st.id && l.date.startsWith(monthStr));
@@ -1448,14 +1609,28 @@
           }
         }
 
+        const stCompleteTotal = stGross + stOpCost;
+        const divisorUnits = st.planType === "package" ? Math.max(pkgSize, bookedUnits) : bookedUnits;
+        const stCompletePerClass = divisorUnits > 0 ? stCompleteTotal / divisorUnits : 0;
+
         const stReserve = stGross * (p.reservePct / 100);
         const stNet = stGross - stOpCost - stReserve;
+        const stNetPerClass = divisorUnits > 0 ? stNet / divisorUnits : 0;
         const stHourlyReal = stHours > 0 ? stNet / stHours : 0;
 
         totalGross += stGross;
         totalOpCosts += stOpCost;
         totalReserve += stReserve;
         totalHours += stHours;
+        totalClassUnits += divisorUnits;
+
+        studentChartRows.push({
+          name: st.name,
+          gross: stGross,
+          complete: stCompleteTotal,
+          perClass: stCompletePerClass,
+          color: st.color
+        });
 
         return `
           <tr>
@@ -1464,42 +1639,188 @@
             <td>${bookedUnits}${st.planType === "package" ? ` / ${pkgSize}` : ""}</td>
             <td>${formatBRL(stGross)}</td>
             <td>${formatBRL(stOpCost)}</td>
+            <td class="col-highlight">${formatBRL(stCompleteTotal)}</td>
+            <td class="col-highlight">${divisorUnits > 0 ? `${formatBRL(stCompletePerClass)}/aula` : "—"}</td>
             <td>${formatBRL(stReserve)}</td>
             <td><strong>${formatBRL(stNet)}</strong></td>
+            <td>${divisorUnits > 0 ? `${formatBRL(stNetPerClass)}/aula` : "—"}</td>
             <td>${stHours > 0 ? `${formatBRL(stHourlyReal)}/h` : "—"}</td>
           </tr>
         `;
       }).join("");
 
+      const globalGrossPlusOp = totalGross + totalOpCosts;
+      const globalCompletePerClass = totalClassUnits > 0 ? globalGrossPlusOp / totalClassUnits : 0;
       const finalNet = totalGross - totalOpCosts - totalReserve - p.materialsMonthly;
+      const globalNetPerClass = totalClassUnits > 0 ? finalNet / totalClassUnits : 0;
       const globalHourlyReal = totalHours > 0 ? finalNet / totalHours : 0;
 
+      latestAnalyticsMetrics = {
+        totalGross,
+        totalOpCosts,
+        totalReserve,
+        materialsMonthly: p.materialsMonthly,
+        reservePct: p.reservePct,
+        globalGrossPlusOp,
+        globalCompletePerClass,
+        finalNet,
+        globalNetPerClass,
+        globalHourlyReal,
+        totalHours,
+        totalClassUnits
+      };
+
       document.getElementById("globalKpis").innerHTML = `
-        <div class="kpi highlight">
-          <div class="label">Arrecadação Bruta (${monthStr})</div>
+        <div class="kpi highlight ${activeKpiKey === "gross" ? "selected-kpi" : ""}" data-kpi="gross" onclick="toggleKpiDetail('gross')">
+          <div class="kpi-top">
+            <span class="label">Arrecadação Bruta (${monthStr})</span>
+            <button type="button" class="info-btn" title="Ver detalhes">?</button>
+          </div>
           <div class="value">${formatBRL(totalGross)}</div>
           <div class="hint">Pacotes + aulas no mês</div>
         </div>
-        <div class="kpi">
-          <div class="label">Custos + Reserva (${p.reservePct}%)</div>
+        <div class="kpi warn ${activeKpiKey === "complete" ? "selected-kpi" : ""}" data-kpi="complete" onclick="toggleKpiDetail('complete')">
+          <div class="kpi-top">
+            <span class="label">Bruto + Custos Operac.</span>
+            <button type="button" class="info-btn" title="Ver detalhes">?</button>
+          </div>
+          <div class="value">${formatBRL(globalGrossPlusOp)}</div>
+          <div class="hint">Equivale a ${totalClassUnits > 0 ? formatBRL(globalCompletePerClass) : "R$ 0,00"}/aula</div>
+        </div>
+        <div class="kpi ${activeKpiKey === "deductions" ? "selected-kpi" : ""}" data-kpi="deductions" onclick="toggleKpiDetail('deductions')">
+          <div class="kpi-top">
+            <span class="label">Custos + Reserva (${p.reservePct}%)</span>
+            <button type="button" class="info-btn" title="Ver detalhes">?</button>
+          </div>
           <div class="value">${formatBRL(totalOpCosts + totalReserve + p.materialsMonthly)}</div>
           <div class="hint">Deslocamento, materiais e reserva</div>
         </div>
-        <div class="kpi accent">
-          <div class="label">Ganho Líquido Real</div>
+        <div class="kpi accent ${activeKpiKey === "net" ? "selected-kpi" : ""}" data-kpi="net" onclick="toggleKpiDetail('net')">
+          <div class="kpi-top">
+            <span class="label">Ganho Líquido Real</span>
+            <button type="button" class="info-btn" title="Ver detalhes">?</button>
+          </div>
           <div class="value">${formatBRL(finalNet)}</div>
-          <div class="hint">Após custos e reserva</div>
+          <div class="hint">Rende ${totalClassUnits > 0 ? formatBRL(globalNetPerClass) : "R$ 0,00"}/hora-aula</div>
         </div>
-        <div class="kpi">
-          <div class="label">Ganho Real / Hora Total</div>
+        <div class="kpi ${activeKpiKey === "hourly" ? "selected-kpi" : ""}" data-kpi="hourly" onclick="toggleKpiDetail('hourly')">
+          <div class="kpi-top">
+            <span class="label">Ganho Real / Hora Total</span>
+            <button type="button" class="info-btn" title="Ver detalhes">?</button>
+          </div>
           <div class="value">${totalHours > 0 ? formatBRL(globalHourlyReal) : "R$ 0,00"}</div>
-          <div class="hint">Ref. escola estadual: ${formatBRL(p.schoolHourlyRef)}/h</div>
+          <div class="hint">Tempo total dedicado no mês</div>
         </div>
       `;
 
+      renderKpiDetailBox();
+
       document.getElementById("studentBreakdownBody").innerHTML = rowsHtml || `
-        <tr><td colspan="8" style="text-align:center; color:var(--muted);">Sem dados para o mês selecionado.</td></tr>
+        <tr><td colspan="11" style="text-align:center; color:var(--muted);">Sem dados para o mês selecionado.</td></tr>
       `;
+
+      renderAnalyticsCharts(studentChartRows, {
+        gross: totalGross,
+        opCosts: totalOpCosts,
+        materials: p.materialsMonthly,
+        reserve: totalReserve,
+        net: finalNet,
+        complete: globalGrossPlusOp
+      });
+    }
+
+    function renderAnalyticsCharts(studentRows, totals) {
+      if (typeof Chart === "undefined") return;
+
+      const monthCtx = document.getElementById("monthCompositionChart").getContext("2d");
+      if (monthChartInstance) monthChartInstance.destroy();
+
+      monthChartInstance = new Chart(monthCtx, {
+        type: "bar",
+        data: {
+          labels: ["Arrecadação Bruta", "Bruto + Custos Operac."],
+          datasets: [
+            {
+              label: "Ganho Líquido Real",
+              data: [Math.max(0, totals.net), 0],
+              backgroundColor: "#0f766e"
+            },
+            {
+              label: "Custos Operacionais",
+              data: [totals.opCosts, totals.opCosts],
+              backgroundColor: "#d97706"
+            },
+            {
+              label: "Materiais Didáticos",
+              data: [totals.materials, 0],
+              backgroundColor: "#93c5fd"
+            },
+            {
+              label: "Reserva Retida",
+              data: [totals.reserve, 0],
+              backgroundColor: "#64748b"
+            },
+            {
+              label: "Receita Bruta",
+              data: [0, totals.gross],
+              backgroundColor: "#1e3a8a"
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { stacked: true },
+            y: {
+              stacked: true,
+              ticks: {
+                callback: v => "R$ " + Number(v).toLocaleString("pt-BR")
+              }
+            }
+          },
+          plugins: {
+            legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } }
+          }
+        }
+      });
+
+      const stCtx = document.getElementById("studentCompositionChart").getContext("2d");
+      if (studentChartInstance) studentChartInstance.destroy();
+
+      studentChartInstance = new Chart(stCtx, {
+        type: "bar",
+        data: {
+          labels: studentRows.map(r => r.name),
+          datasets: [
+            {
+              label: "Bruto no Mês",
+              data: studentRows.map(r => r.gross),
+              backgroundColor: "#2563eb"
+            },
+            {
+              label: "Bruto + Custos (Completo)",
+              data: studentRows.map(r => r.complete),
+              backgroundColor: "#0f766e"
+            }
+          ]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: {
+              ticks: {
+                callback: v => "R$ " + Number(v).toLocaleString("pt-BR")
+              }
+            }
+          },
+          plugins: {
+            legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } }
+          }
+        }
+      });
     }
 
     function escapeHtml(str) {
