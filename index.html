@@ -3,11 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Precificação & Agenda — Professor Particular Domiciliar (v2.5)</title>
+  <title>Precificação & Agenda — Professor Particular Domiciliar (v2.6)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     :root {
       --bg: #f8fafc;
@@ -32,7 +31,6 @@
       --danger: #b91c1c;
       --danger-soft: #fef2f2;
       --radius: 14px;
-      --radius-sm: 10px;
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
       --shadow: 0 4px 14px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04);
     }
@@ -66,7 +64,6 @@
       border-radius: 20px;
       padding: 32px;
       box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
-      border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .auth-brand {
@@ -86,7 +83,6 @@
       place-items: center;
       font-weight: 800;
       font-size: 16px;
-      letter-spacing: -0.02em;
     }
 
     .auth-card h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
@@ -112,7 +108,6 @@
       font-size: 0.86rem;
       color: var(--muted);
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
     .auth-tab.active {
@@ -138,7 +133,7 @@
       background: var(--border);
     }
 
-    /* --- SHELL PRINCIPAL (SIDEBAR + CONTEÚDO) --- */
+    /* --- SHELL PRINCIPAL --- */
     .app-shell {
       display: flex;
       min-height: 100vh;
@@ -180,7 +175,7 @@
       flex-shrink: 0;
     }
 
-    .sidebar-title { font-size: 0.98rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }
+    .sidebar-title { font-size: 0.98rem; font-weight: 800; line-height: 1.2; }
     .sidebar-sub { font-size: 0.73rem; color: #94a3b8; margin-top: 2px; }
 
     .nav-list {
@@ -207,10 +202,7 @@
       transition: all 0.15s ease;
     }
 
-    .nav-btn:hover {
-      background: var(--sidebar-hover);
-      color: #ffffff;
-    }
+    .nav-btn:hover { background: var(--sidebar-hover); color: #ffffff; }
 
     .nav-btn.active {
       background: linear-gradient(90deg, rgba(20, 184, 166, 0.22), rgba(15, 118, 110, 0.12));
@@ -230,10 +222,7 @@
       flex-shrink: 0;
     }
 
-    .nav-btn.active .nav-num {
-      background: #14b8a6;
-      color: #042f2e;
-    }
+    .nav-btn.active .nav-num { background: #14b8a6; color: #042f2e; }
 
     .sidebar-footer {
       border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -263,7 +252,6 @@
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s ease;
     }
 
     .btn-logout:hover { background: rgba(255, 255, 255, 0.08); }
@@ -283,17 +271,8 @@
       margin-bottom: 22px;
     }
 
-    .topbar h2 {
-      font-size: 1.32rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text);
-    }
-
-    .topbar p {
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
+    .topbar h2 { font-size: 1.32rem; font-weight: 800; letter-spacing: -0.02em; }
+    .topbar p { font-size: 0.84rem; color: var(--muted); }
 
     .badge-pill {
       display: inline-flex;
@@ -311,9 +290,9 @@
     .panel { display: none; }
     .panel.active { display: block; }
 
-    /* Grids e Cards */
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 18px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    /* Grids & Cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 14px; }
     .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; }
 
     .card {
@@ -337,27 +316,19 @@
     .card h3 { font-size: 1.04rem; font-weight: 700; letter-spacing: -0.01em; }
     .card-subtitle { font-size: 0.84rem; color: var(--muted); margin-top: 2px; }
 
-    /* KPI Cards Fintech / SaaS */
+    /* KPI Cards */
     .kpi {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 16px 18px;
       box-shadow: var(--shadow-sm);
-      cursor: pointer;
       transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
     }
 
-    .kpi:hover {
-      transform: translateY(-2px);
-      border-color: #94a3b8;
-      box-shadow: var(--shadow);
-    }
-
-    .kpi.selected-kpi {
-      outline: 2px solid var(--primary);
-      border-color: var(--primary);
-    }
+    .kpi.clickable { cursor: pointer; }
+    .kpi.clickable:hover { transform: translateY(-2px); border-color: #94a3b8; box-shadow: var(--shadow); }
+    .kpi.selected-kpi { outline: 2px solid var(--primary); border-color: var(--primary); }
 
     .kpi-top {
       display: flex;
@@ -388,7 +359,6 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      transition: all 0.12s ease;
     }
 
     .info-btn:hover,
@@ -398,11 +368,7 @@
       border-color: var(--primary);
     }
 
-    .th-with-info {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .th-with-info { display: inline-flex; align-items: center; gap: 6px; }
 
     .kpi .value {
       font-size: 1.42rem;
@@ -418,7 +384,7 @@
     .kpi.amber { border-top: 3px solid var(--amber); background: linear-gradient(180deg, var(--amber-soft) 0%, #ffffff 55%); }
     .kpi.emerald { border-top: 3px solid var(--emerald); background: linear-gradient(180deg, var(--emerald-soft) 0%, #ffffff 55%); }
 
-    /* Caixa de Detalhamento Sob Demanda */
+    /* Caixa de Detalhe */
     .detail-popover {
       background: #f8fafc;
       border: 1px solid #cbd5e1;
@@ -453,32 +419,10 @@
       color: var(--text);
     }
 
-    /* Gráficos */
-    .chart-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .chart-title {
-      font-size: 0.92rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-      color: var(--text);
-    }
-
-    .chart-canvas-wrap {
-      position: relative;
-      height: 255px;
-      width: 100%;
-    }
-
     /* Formulários */
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 14px;
     }
 
@@ -495,20 +439,38 @@
       font-size: 0.9rem;
       background: #ffffff;
       color: var(--text);
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    input[type="color"] {
-      padding: 3px;
-      height: 39px;
-      cursor: pointer;
-    }
+    input[type="color"] { padding: 3px; height: 39px; cursor: pointer; }
 
     input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
     }
+
+    .radio-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .radio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--surface-alt);
+      color: var(--text-secondary);
+    }
+
+    .radio-pill input { width: auto; }
 
     .btn {
       display: inline-flex;
@@ -534,17 +496,41 @@
     .btn-sm { padding: 6px 11px; font-size: 0.78rem; }
     .btn-full { width: 100%; }
 
-    /* Highlight Tarifas */
-    .tariff-box {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 15px;
+    /* Simulações Salvas */
+    .saved-sim-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 12px;
     }
 
-    .tariff-box .t-title { font-size: 0.75rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
-    .tariff-box .t-price { font-size: 1.36rem; font-weight: 800; color: var(--primary); margin: 4px 0; }
-    .tariff-box .t-sub { font-size: 0.8rem; color: var(--text-secondary); }
+    .saved-sim-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 11px;
+      padding: 14px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .saved-sim-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .saved-sim-title { font-weight: 800; font-size: 0.94rem; }
+    .saved-sim-sub { font-size: 0.8rem; color: var(--muted); }
+    .saved-sim-metrics {
+      background: var(--surface-alt);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.81rem;
+      color: var(--text-secondary);
+    }
 
     /* Student List */
     .student-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
@@ -607,7 +593,6 @@
       padding: 7px;
       background: #ffffff;
       cursor: pointer;
-      transition: border-color 0.15s ease;
       display: flex;
       flex-direction: column;
       gap: 4px;
@@ -659,23 +644,23 @@
     tr:last-child td { border-bottom: none; }
     tr:hover td { background: #f8fafc; }
 
-    .col-highlight {
-      background: #f0fdfa;
-      color: var(--primary);
+    .col-highlight { background: #f0fdfa; color: var(--primary); font-weight: 700; }
+    .row-subtotal td { background: #f8fafc; font-weight: 600; color: var(--text-secondary); }
+    .row-total td { background: #fffbeb; font-weight: 800; color: var(--amber); border-top: 2px solid #fde68a; }
+
+    details.advanced-box {
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: var(--surface-alt);
+    }
+
+    details.advanced-box summary {
+      font-size: 0.84rem;
       font-weight: 700;
-    }
-
-    .row-subtotal td {
-      background: #f8fafc;
-      font-weight: 600;
       color: var(--text-secondary);
-    }
-
-    .row-total td {
-      background: #fffbeb;
-      font-weight: 800;
-      color: var(--amber);
-      border-top: 2px solid #fde68a;
+      cursor: pointer;
     }
 
     .status-msg {
@@ -689,22 +674,11 @@
 
     @media (max-width: 920px) {
       .app-shell { flex-direction: column; }
-      .sidebar {
-        width: 100%;
-        height: auto;
-        position: static;
-        padding: 14px 16px;
-      }
+      .sidebar { width: 100%; height: auto; position: static; padding: 14px 16px; }
       .sidebar-brand { padding-bottom: 12px; margin-bottom: 12px; }
       .nav-list { flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
       .nav-btn { width: auto; white-space: nowrap; }
-      .sidebar-footer {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        padding-top: 12px;
-        margin-top: 10px;
-      }
+      .sidebar-footer { flex-direction: row; align-items: center; justify-content: space-between; padding-top: 12px; margin-top: 10px; }
       .btn-logout { width: auto; }
       .main-area { padding: 18px 16px 42px; }
     }
@@ -712,14 +686,14 @@
 </head>
 <body>
 
-  <!-- TELA INICIAL DE LOGIN E CADASTRO DO PROFESSOR -->
+  <!-- TELA INICIAL DE LOGIN E CADASTRO -->
   <section id="authView" class="auth-wrapper">
     <div class="auth-card">
       <div class="auth-brand">
         <div class="auth-logo">PR</div>
         <div>
           <h1>Agenda & Precificação</h1>
-          <p class="sub">Gestão financeira e calendário do professor particular</p>
+          <p class="sub">Simulação rápida de preços e agenda do professor</p>
         </div>
       </div>
 
@@ -769,7 +743,7 @@
     </div>
   </section>
 
-  <!-- APLICAÇÃO PRINCIPAL COM SIDEBAR -->
+  <!-- APLICAÇÃO PRINCIPAL -->
   <div id="appView" class="app-shell hidden">
     <aside class="sidebar">
       <div>
@@ -777,25 +751,29 @@
           <div class="sidebar-logo">PR</div>
           <div>
             <div class="sidebar-title">Precificação Pro</div>
-            <div class="sidebar-sub">Aulas Domiciliares • v2.5</div>
+            <div class="sidebar-sub">Aulas Domiciliares • v2.6</div>
           </div>
         </div>
 
         <nav class="nav-list">
-          <button class="nav-btn active" data-tab="params" onclick="switchTab('params')">
+          <button class="nav-btn active" data-tab="quick" onclick="switchTab('quick')">
             <span class="nav-num">1</span>
-            <span>Parâmetros Fixos</span>
+            <span>Análise Rápida</span>
+          </button>
+          <button class="nav-btn" data-tab="params" onclick="switchTab('params')">
+            <span class="nav-num">2</span>
+            <span>Parâmetros Base</span>
           </button>
           <button class="nav-btn" data-tab="students" onclick="switchTab('students')">
-            <span class="nav-num">2</span>
+            <span class="nav-num">3</span>
             <span>Cadastro de Alunos</span>
           </button>
           <button class="nav-btn" data-tab="calendar" onclick="switchTab('calendar')">
-            <span class="nav-num">3</span>
+            <span class="nav-num">4</span>
             <span>Calendário Visual</span>
           </button>
           <button class="nav-btn" data-tab="analytics" onclick="switchTab('analytics')">
-            <span class="nav-num">4</span>
+            <span class="nav-num">5</span>
             <span>Análise Global</span>
           </button>
         </nav>
@@ -804,7 +782,7 @@
       <div class="sidebar-footer">
         <div class="profile-box">
           <div class="profile-name" id="currentUserBadge">Professor</div>
-          <div class="profile-role">Hora-aula 50 min • Pacote 4 aulas</div>
+          <div class="profile-role" id="sidebarParamSummary">Aula 50 min • Reserva 20%</div>
         </div>
         <button type="button" class="btn-logout" onclick="logoutProfessor()">Sair / Trocar login</button>
       </div>
@@ -813,94 +791,190 @@
     <main class="main-area">
       <div class="topbar">
         <div>
-          <h2 id="pageHeading">Parâmetros Fixos do Professor</h2>
-          <p id="pageSubheading">Configure valores base, custos de deslocamento e percentual de reserva.</p>
+          <h2 id="pageHeading">Análise Rápida — Simulador de Preço</h2>
+          <p id="pageSubheading">Informe quanto pretende cobrar e veja na hora os custos operacionais, reserva e sobra líquida.</p>
         </div>
-        <span class="badge-pill">Hora-aula 50 min • Pacotes Mensais</span>
+        <span class="badge-pill" id="topLessonBadge">Hora-aula 50 min</span>
       </div>
 
-      <!-- ABA 1: PARÂMETROS FIXOS GLOBAIS -->
-      <section id="tab-params" class="panel active">
+      <!-- ABA 1: ANÁLISE RÁPIDA (PREÇO PRETENDIDO + SIMULAÇÕES SALVAS) -->
+      <section id="tab-quick" class="panel active">
         <div class="card">
           <div class="card-header">
             <div>
-              <h3>Configuração Base (Aplicada a Todos os Alunos)</h3>
-              <div class="card-subtitle">Qualquer alteração recalcula automaticamente tarifas, calendário e arrecadação.</div>
+              <h3>"Se eu cobrar X do aluno, quanto sobra no meu bolso?"</h3>
+              <div class="card-subtitle">Teste valores competitivos de mercado e salve simulações por aluno para consulta rápida.</div>
             </div>
-            <button class="btn btn-secondary btn-sm" onclick="resetParamsToDefault()">Restaurar padrão</button>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <select id="quickLoadStudentSelect" onchange="fillQuickFromStudent()" style="width:auto; min-width:210px;">
+                <option value="">Puxar dados de um aluno...</option>
+              </select>
+            </div>
           </div>
 
           <div class="form-grid">
             <div class="field">
-              <label for="pBaseClassPrice">Valor fixo da hora-aula (50 min) — R$</label>
-              <input type="number" id="pBaseClassPrice" step="0.50" min="1" oninput="onParamChange()" />
-              <small>Valor base único para todos os alunos</small>
+              <label for="qLabel">Nome / Identificação da simulação *</label>
+              <input type="text" id="qLabel" value="João — Ensino Médio" placeholder="Ex.: João — Ensino Médio" oninput="renderQuickAnalysis()" />
+            </div>
+
+            <div class="field">
+              <label for="qTargetPrice">Valor que pretendo cobrar (R$) *</label>
+              <input type="number" id="qTargetPrice" step="1" min="0" value="150" oninput="renderQuickAnalysis()" />
+              <div class="radio-row">
+                <label class="radio-pill">
+                  <input type="radio" name="qPriceMode" value="per_class" checked onchange="renderQuickAnalysis()" />
+                  Por aula
+                </label>
+                <label class="radio-pill">
+                  <input type="radio" name="qPriceMode" value="total_pkg" onchange="renderQuickAnalysis()" />
+                  Pacote fechado
+                </label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="qClassCount">Quantidade de aulas na simulação</label>
+              <input type="number" id="qClassCount" step="1" min="1" max="30" value="4" oninput="renderQuickAnalysis()" />
+              <small>Ex.: 1 para avulsa ou 4 para pacote mensal</small>
+            </div>
+
+            <div class="field">
+              <label for="qTripsCount">Viagens ida e volta no período</label>
+              <input type="number" id="qTripsCount" step="1" min="1" max="30" value="4" oninput="renderQuickAnalysis()" />
+              <small>Em aulas duplas (2x), informe metade das aulas</small>
+            </div>
+
+            <div class="field">
+              <label for="qDistanceKm">Distância ida e volta por viagem (km)</label>
+              <input type="number" id="qDistanceKm" step="0.5" min="0" value="18" oninput="renderQuickAnalysis()" />
+            </div>
+
+            <div class="field">
+              <label for="qCommuteMin">Tempo de trajeto ida e volta (min)</label>
+              <input type="number" id="qCommuteMin" step="5" min="0" value="35" oninput="renderQuickAnalysis()" />
+            </div>
+
+            <div class="field">
+              <label for="qParkingPerClass">Estacionamento / taxa por aula (R$)</label>
+              <input type="number" id="qParkingPerClass" step="0.5" min="0" value="5" oninput="renderQuickAnalysis()" />
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top: 8px;">
+            <button type="button" class="btn btn-primary" onclick="saveQuickSimulation()">Salvar esta análise na base</button>
+            <button type="button" class="btn btn-secondary" onclick="resetQuickForm()">Limpar simulação</button>
+          </div>
+          <div id="quickSaveFeedback" class="status-msg hidden"></div>
+        </div>
+
+        <!-- RESULTADO IMEDIATO -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 id="quickResultTitle">Resultado da Simulação</h3>
+              <div class="card-subtitle" id="quickResultSubtitle">Cálculo baseado nos seus 6 parâmetros iniciais.</div>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="switchTab('params')">Ajustar parâmetros base</button>
+          </div>
+
+          <div class="grid-4" id="quickKpis" style="margin-bottom: 14px;"></div>
+          <div id="quickDetailSummary" class="detail-popover" style="margin-bottom: 0;"></div>
+        </div>
+
+        <!-- LISTA DE SIMULAÇÕES SALVAS -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Análises Rápidas Salvas (Base de Referência de Preços)</h3>
+              <div class="card-subtitle">Clique em <strong>Carregar</strong> para editar ou comparar uma simulação salva anteriormente.</div>
+            </div>
+          </div>
+          <div id="savedSimulationsContainer" class="saved-sim-list"></div>
+        </div>
+      </section>
+
+      <!-- ABA 2: PARÂMETROS INICIAIS ENXUTOS -->
+      <section id="tab-params" class="panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Parâmetros Iniciais (6 Campos Essenciais)</h3>
+              <div class="card-subtitle">Base enxuta usada automaticamente na Análise Rápida e na Análise Global.</div>
+            </div>
+            <button class="btn btn-secondary btn-sm" onclick="resetParamsToDefault()">Restaurar padrão</button>
+          </div>
+
+          <div class="grid-3">
+            <div class="field">
+              <label for="pClassDurationMin">1. Duração padrão da aula (min)</label>
+              <input type="number" id="pClassDurationMin" step="5" min="15" max="180" oninput="onParamChange()" />
+              <small>Unidade base da hora-aula (padrão: 50 min)</small>
             </div>
             <div class="field">
-              <label for="pWeekendSurchargePct">Adicional fim de semana (%)</label>
-              <input type="number" id="pWeekendSurchargePct" step="1" min="0" oninput="onParamChange()" />
-              <small>Aplicado em sábados e domingos</small>
-            </div>
-            <div class="field">
-              <label for="pPackageDiscountPct">Desconto pacote mensal antecipado (%)</label>
-              <input type="number" id="pPackageDiscountPct" step="0.5" min="0" max="80" oninput="onParamChange()" />
-              <small>Válido para pacotes fechados antecipadamente</small>
-            </div>
-            <div class="field">
-              <label for="pPackageClassesCount">Aulas incluídas no pacote mensal</label>
-              <input type="number" id="pPackageClassesCount" step="1" min="1" max="20" oninput="onParamChange()" />
-              <small>Padrão: 4 aulas mensais (50 min cada)</small>
-            </div>
-            <div class="field">
-              <label for="pReservePct">Percentual de Reserva (%)</label>
-              <input type="number" id="pReservePct" step="0.01" min="0" max="90" oninput="onParamChange()" />
-              <small>Férias, recessos, dias sem aula e imprevistos</small>
-            </div>
-            <div class="field">
-              <label for="pPrepMinutes">Tempo de preparo por aula (min)</label>
+              <label for="pPrepMinutes">2. Tempo de preparo por aula (min)</label>
               <input type="number" id="pPrepMinutes" step="5" min="0" oninput="onParamChange()" />
               <small>Planejamento e correção fora de sala</small>
             </div>
             <div class="field">
-              <label for="pFuelPrice">Preço do combustível (R$/L)</label>
+              <label for="pFuelPrice">3. Preço do combustível (R$/L)</label>
               <input type="number" id="pFuelPrice" step="0.01" min="0" oninput="onParamChange()" />
-              <small>Ex.: R$ 6,20 / litro</small>
+              <small>Valor médio pago por litro</small>
             </div>
             <div class="field">
-              <label for="pCarConsumption">Consumo médio do veículo (km/L)</label>
+              <label for="pCarConsumption">4. Consumo médio do veículo (km/L)</label>
               <input type="number" id="pCarConsumption" step="0.1" min="1" oninput="onParamChange()" />
               <small>Combustível = (km ÷ km/L) × preço/L</small>
             </div>
             <div class="field">
-              <label for="pWearFactorPct">Desgaste / manutenção extra (%)</label>
+              <label for="pWearFactorPct">5. Desgaste / manutenção extra (%)</label>
               <input type="number" id="pWearFactorPct" step="1" min="0" oninput="onParamChange()" />
-              <small>% adicional sobre o combustível (pneus, óleo, revisão)</small>
+              <small>% sobre o combustível (pneus, óleo, revisão)</small>
             </div>
             <div class="field">
-              <label for="pParkingDefault">Estacionamento / taxas padrão / aula (R$)</label>
-              <input type="number" id="pParkingDefault" step="0.50" min="0" oninput="onParamChange()" />
-              <small>Pode ser ajustado no agendamento de cada aula</small>
-            </div>
-            <div class="field">
-              <label for="pMaterialsMonthly">Materiais didáticos / mês (R$)</label>
-              <input type="number" id="pMaterialsMonthly" step="1" min="0" oninput="onParamChange()" />
-              <small>Impressões, apostilas e insumos mensais</small>
+              <label for="pReservePct">6. Percentual de reserva (%)</label>
+              <input type="number" id="pReservePct" step="0.5" min="0" max="90" oninput="onParamChange()" />
+              <small>Férias, recessos e imprevistos</small>
             </div>
           </div>
-        </div>
 
-        <div class="card">
-          <h3>Valores Brutos em Destaque (Calculados Automaticamente)</h3>
-          <div class="card-subtitle" style="margin-bottom: 14px;">Referência rápida do valor bruto a cobrar por modalidade e dia da semana.</div>
-          <div class="grid-4" id="tariffHighlights"></div>
+          <details class="advanced-box">
+            <summary>Ajustes complementares para Agenda e Análise Global (opcional)</summary>
+            <div class="form-grid" style="margin-top: 12px;">
+              <div class="field">
+                <label for="pBaseClassPrice">Valor base padrão da aula (R$)</label>
+                <input type="number" id="pBaseClassPrice" step="1" min="0" oninput="onParamChange()" />
+              </div>
+              <div class="field">
+                <label for="pPackageClassesCount">Aulas no pacote mensal</label>
+                <input type="number" id="pPackageClassesCount" step="1" min="1" oninput="onParamChange()" />
+              </div>
+              <div class="field">
+                <label for="pPackageDiscountPct">Desconto pacote mensal (%)</label>
+                <input type="number" id="pPackageDiscountPct" step="0.5" min="0" max="80" oninput="onParamChange()" />
+              </div>
+              <div class="field">
+                <label for="pWeekendSurchargePct">Adicional fim de semana (%)</label>
+                <input type="number" id="pWeekendSurchargePct" step="1" min="0" oninput="onParamChange()" />
+              </div>
+              <div class="field">
+                <label for="pParkingDefault">Estacionamento padrão / aula (R$)</label>
+                <input type="number" id="pParkingDefault" step="0.5" min="0" oninput="onParamChange()" />
+              </div>
+              <div class="field">
+                <label for="pMaterialsMonthly">Materiais didáticos fixos / mês (R$)</label>
+                <input type="number" id="pMaterialsMonthly" step="1" min="0" oninput="onParamChange()" />
+              </div>
+            </div>
+          </details>
         </div>
       </section>
 
-      <!-- ABA 2: CADASTRO DE ALUNOS -->
+      <!-- ABA 3: CADASTRO DE ALUNOS -->
       <section id="tab-students" class="panel">
         <div class="card">
           <h3>Cadastrar / Editar Aluno</h3>
-          <div class="card-subtitle" style="margin-bottom: 14px;">Inclua localização, distância ida e volta, horário preferencial, escolaridade, cor no calendário e análise programática.</div>
+          <div class="card-subtitle" style="margin-bottom: 14px;">Cadastre os alunos fixos para usar no calendário e puxar direto na Análise Rápida.</div>
 
           <form id="studentForm" onsubmit="saveStudent(event)">
             <input type="hidden" id="stId" />
@@ -920,37 +994,32 @@
                 </select>
               </div>
               <div class="field">
-                <label for="stAddress">Bairro / Localização do aluno</label>
+                <label for="stAddress">Bairro / Localização</label>
                 <input type="text" id="stAddress" placeholder="Ex.: Setor Sul" />
               </div>
               <div class="field">
-                <label for="stPreferredTime">Horário / Dias de preferência</label>
-                <input type="text" id="stPreferredTime" placeholder="Ex.: Ter/Qui 15h ou Sáb 09h" />
+                <label for="stPreferredTime">Horário / Dias preferenciais</label>
+                <input type="text" id="stPreferredTime" placeholder="Ex.: Ter/Qui 15h" />
               </div>
               <div class="field">
-                <label for="stDistanceKm">Distância média ida e volta (km) *</label>
-                <input type="number" id="stDistanceKm" step="0.5" min="0" required value="20" />
+                <label for="stDistanceKm">Distância ida e volta (km) *</label>
+                <input type="number" id="stDistanceKm" step="0.5" min="0" required value="18" />
               </div>
               <div class="field">
-                <label for="stCommuteMin">Tempo de deslocamento ida e volta (min) *</label>
-                <input type="number" id="stCommuteMin" step="5" min="0" required value="40" />
+                <label for="stCommuteMin">Tempo deslocamento ida/volta (min) *</label>
+                <input type="number" id="stCommuteMin" step="5" min="0" required value="35" />
               </div>
               <div class="field">
-                <label for="stPlanType">Modalidade de contratação *</label>
+                <label for="stPlanType">Modalidade *</label>
                 <select id="stPlanType" required>
+                  <option value="package">Pacote Mensal (4 aulas)</option>
                   <option value="single">Aula Avulsa</option>
-                  <option value="package">Pacote Mensal Antecipado (4 aulas)</option>
                 </select>
               </div>
               <div class="field">
-                <label for="stDiagHours">Análise de conteúdo programático (horas)</label>
-                <input type="number" id="stDiagHours" step="0.5" min="0" value="1" />
-                <small>Tempo inicial para avaliar necessidades</small>
-              </div>
-              <div class="field">
-                <label for="stDiagFee">Taxa de análise de conteúdo / diagnóstico (R$)</label>
-                <input type="number" id="stDiagFee" step="5" min="0" value="0" />
-                <small>Cobrança pontual inicial (opcional)</small>
+                <label for="stCustomPrice">Valor combinado por aula (R$)</label>
+                <input type="number" id="stCustomPrice" step="1" min="0" value="150" />
+                <small>Valor combinado com o aluno (opcional)</small>
               </div>
               <div class="field">
                 <label for="stColor">Cor no calendário</label>
@@ -958,8 +1027,8 @@
               </div>
             </div>
             <div class="field">
-              <label for="stNotes">Necessidades / Conteúdo programático</label>
-              <textarea id="stNotes" rows="2" placeholder="Ex.: Reforço de funções e geometria para prova bimestral..."></textarea>
+              <label for="stNotes">Observações / Conteúdo</label>
+              <textarea id="stNotes" rows="2" placeholder="Ex.: Reforço de matemática..."></textarea>
             </div>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
               <button type="submit" class="btn btn-primary">Salvar aluno</button>
@@ -970,18 +1039,17 @@
 
         <div class="card">
           <h3>Alunos Cadastrados</h3>
-          <div class="card-subtitle" style="margin-bottom: 14px;">Acompanhe tarifas sugeridas e progresso do pacote de 4 aulas no mês selecionado.</div>
           <div id="studentsContainer" class="student-list"></div>
         </div>
       </section>
 
-      <!-- ABA 3: CALENDÁRIO VISUAL -->
+      <!-- ABA 4: CALENDÁRIO VISUAL -->
       <section id="tab-calendar" class="panel">
         <div class="card">
           <div class="cal-controls">
             <div>
-              <h3>Agenda Visual de Aulas (50 min)</h3>
-              <div class="card-subtitle">Clique em qualquer dia para agendar aulas simples (1x) ou duplas (2x) e lançar estacionamento.</div>
+              <h3>Agenda Visual de Aulas</h3>
+              <div class="card-subtitle">Clique em um dia para agendar aula simples (1x) ou dupla (2x).</div>
             </div>
             <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
               <button class="btn btn-secondary btn-sm" onclick="changeMonth(-1)">◀ Anterior</button>
@@ -997,16 +1065,16 @@
         </div>
       </section>
 
-      <!-- ABA 4: ANÁLISE GLOBAL DE ARRECADAÇÃO -->
+      <!-- ABA 5: ANÁLISE GLOBAL (SEM GRÁFICOS, LIMPA) -->
       <section id="tab-analytics" class="panel">
         <div class="card">
           <div class="card-header">
             <div>
-              <h3>Resumo Financeiro & Composição de Custos</h3>
-              <div class="card-subtitle">Clique em <strong>?</strong> em qualquer cartão ou coluna de custo para ver a fórmula exata aplicada.</div>
+              <h3>Análise Global do Mês</h3>
+              <div class="card-subtitle">Clique em <strong>?</strong> para ver o detalhamento de cada indicador ou componente de custo.</div>
             </div>
             <div style="display:flex; gap:8px; align-items:center;">
-              <label for="analyticsMonthInput" style="font-size:0.84rem; font-weight:700;">Mês de referência:</label>
+              <label for="analyticsMonthInput" style="font-size:0.84rem; font-weight:700;">Mês:</label>
               <input type="month" id="analyticsMonthInput" onchange="renderAll()" style="width:auto;" />
             </div>
           </div>
@@ -1014,30 +1082,14 @@
           <div class="grid-5" id="globalKpis" style="margin-bottom: 14px;"></div>
           <div id="kpiDetailBox" class="detail-popover hidden"></div>
 
-          <div class="grid-2" style="margin-bottom: 22px;">
-            <div class="chart-box">
-              <div class="chart-title">Composição do Mês (R$)</div>
-              <div class="chart-canvas-wrap">
-                <canvas id="monthCompositionChart"></canvas>
-              </div>
-            </div>
-            <div class="chart-box">
-              <div class="chart-title">Composição por Aluno: Bruto vs. Completo (R$)</div>
-              <div class="chart-canvas-wrap">
-                <canvas id="studentCompositionChart"></canvas>
-              </div>
-            </div>
-          </div>
-
-          <!-- BLOCO DEDICADO DE CUSTO OPERACIONAL DETALHADO -->
-          <div class="card-header" style="margin-top: 6px; margin-bottom: 8px;">
+          <div class="card-header" style="margin-top: 8px; margin-bottom: 8px;">
             <div>
-              <h3>Composição Detalhada do Custo Operacional (Mês e por Aluno)</h3>
-              <div class="card-subtitle">Abertura de combustível, desgaste do veículo, estacionamento/taxas e materiais didáticos do mês.</div>
+              <h3>Composição Detalhada do Custo Operacional</h3>
+              <div class="card-subtitle">Abertura de combustível, desgaste do veículo, estacionamento/taxas e materiais didáticos.</div>
             </div>
           </div>
           <div id="opCostDetailBox" class="detail-popover hidden"></div>
-          <div class="table-wrap" style="margin-bottom: 24px;">
+          <div class="table-wrap" style="margin-bottom: 22px;">
             <table>
               <thead>
                 <tr>
@@ -1046,25 +1098,25 @@
                   <th>
                     <span class="th-with-info">
                       Combustível (R$)
-                      <button type="button" class="info-btn" data-opinfo="fuel" onclick="toggleOpCostDetail('fuel')" title="Como é calculado?">?</button>
+                      <button type="button" class="info-btn" data-opinfo="fuel" onclick="toggleOpCostDetail('fuel')">?</button>
                     </span>
                   </th>
                   <th>
                     <span class="th-with-info">
                       Desgaste Veículo (R$)
-                      <button type="button" class="info-btn" data-opinfo="wear" onclick="toggleOpCostDetail('wear')" title="Como é calculado?">?</button>
+                      <button type="button" class="info-btn" data-opinfo="wear" onclick="toggleOpCostDetail('wear')">?</button>
                     </span>
                   </th>
                   <th>
                     <span class="th-with-info">
                       Estac. / Taxas (R$)
-                      <button type="button" class="info-btn" data-opinfo="parking" onclick="toggleOpCostDetail('parking')" title="Como é calculado?">?</button>
+                      <button type="button" class="info-btn" data-opinfo="parking" onclick="toggleOpCostDetail('parking')">?</button>
                     </span>
                   </th>
                   <th>
                     <span class="th-with-info">
                       Materiais Mês (R$)
-                      <button type="button" class="info-btn" data-opinfo="materials" onclick="toggleOpCostDetail('materials')" title="Como é calculado?">?</button>
+                      <button type="button" class="info-btn" data-opinfo="materials" onclick="toggleOpCostDetail('materials')">?</button>
                     </span>
                   </th>
                   <th class="col-highlight">Total Operacional</th>
@@ -1075,11 +1127,9 @@
             </table>
           </div>
 
-          <!-- TABELA CONSOLIDADA POR ALUNO -->
           <div class="card-header" style="margin-bottom: 8px;">
             <div>
-              <h3>Resultado Financeiro por Aluno no Mês</h3>
-              <div class="card-subtitle">Comparativo entre valor bruto, valor completo (Bruto + Custos Operacionais), reserva retida e rendimento líquido por aula.</div>
+              <h3>Resultado Consolidado por Aluno</h3>
             </div>
           </div>
           <div class="table-wrap">
@@ -1091,10 +1141,8 @@
                   <th>Aulas / Pacote</th>
                   <th>Bruto no Mês</th>
                   <th>Custos Operac.</th>
-                  <th class="col-highlight">Bruto + Custos (Completo)</th>
-                  <th class="col-highlight">Aula Completo (÷ Pacote)</th>
                   <th>Reserva Retida</th>
-                  <th>Líquido Real</th>
+                  <th class="col-highlight">Líquido Real</th>
                   <th>Rendimento / Aula</th>
                   <th>Ganho / Hora Total</th>
                 </tr>
@@ -1113,35 +1161,40 @@
     const GUEST_DATA_KEY = "prof_precificacao_guest_data_v2_2";
 
     const DEFAULT_PARAMS = {
-      baseClassPrice: 100,
-      weekendSurchargePct: 25,
-      packageDiscountPct: 10,
-      packageClassesCount: 4,
-      reservePct: 16.67,
+      classDurationMin: 50,
       prepMinutes: 20,
       fuelPrice: 6.20,
       carConsumption: 10,
       wearFactorPct: 50,
+      reservePct: 20,
+      baseClassPrice: 120,
+      weekendSurchargePct: 25,
+      packageDiscountPct: 10,
+      packageClassesCount: 4,
       parkingDefault: 5,
       materialsMonthly: 120
     };
 
     const TAB_HEADERS = {
+      quick: {
+        title: "Análise Rápida — Simulador de Preço",
+        sub: "Informe quanto pretende cobrar e veja na hora os custos operacionais, reserva e sobra líquida."
+      },
       params: {
-        title: "Parâmetros Fixos do Professor",
-        sub: "Defina valores base de hora-aula, descontos de pacote, combustível, desgaste e reserva."
+        title: "Parâmetros Base",
+        sub: "6 campos essenciais que alimentam a Análise Rápida e os cálculos do sistema."
       },
       students: {
         title: "Cadastro de Alunos",
-        sub: "Gerencie distância, tempo de deslocamento, modalidade de pacote e cor no calendário."
+        sub: "Gerencie alunos fixos, distâncias e valores combinados."
       },
       calendar: {
         title: "Calendário Visual de Aulas",
-        sub: "Organize horários semanais ou mensais com suporte a aulas simples e duplas."
+        sub: "Agende aulas simples e duplas no formato mensal ou semanal."
       },
       analytics: {
-        title: "Análise Global de Arrecadação",
-        sub: "Visualize faturamento bruto, abertura detalhada dos custos operacionais, reserva e lucro real."
+        title: "Análise Global do Mês",
+        sub: "Consolidado mensal das aulas agendadas com abertura dos custos operacionais."
       }
     };
 
@@ -1151,40 +1204,37 @@
       const m = String(now.getMonth() + 1).padStart(2, "0");
       return {
         params: { ...DEFAULT_PARAMS },
+        quickSimulations: [
+          {
+            id: "sim-1",
+            label: "João — Ensino Médio",
+            targetPrice: 150,
+            priceMode: "per_class",
+            classCount: 4,
+            tripsCount: 4,
+            distanceKm: 18,
+            commuteMin: 35,
+            parkingPerClass: 5
+          }
+        ],
         students: [
           {
             id: "st-1",
-            name: "Mariana Costa",
+            name: "João — Ensino Médio",
             level: "Ensino Médio",
             address: "Setor Bueno",
             preferredTime: "Ter/Qui 14h30",
-            distanceKm: 14,
+            distanceKm: 18,
             commuteMin: 35,
             planType: "package",
-            diagHours: 1,
-            diagFee: 0,
+            customPrice: 150,
             color: "#0f766e",
-            notes: "Matemática e Física para ENEM"
-          },
-          {
-            id: "st-2",
-            name: "Rafael Mendes",
-            level: "Fundamental II",
-            address: "Jardim América",
-            preferredTime: "Sábado 09h00",
-            distanceKm: 20,
-            commuteMin: 45,
-            planType: "single",
-            diagHours: 1.5,
-            diagFee: 50,
-            color: "#3730a3",
-            notes: "Reforço de português e redação"
+            notes: "Reforço escolar"
           }
         ],
         lessons: [
           { id: "ls-1", studentId: "st-1", date: `${y}-${m}-08`, time: "14:30", isDouble: false, parking: 5 },
-          { id: "ls-2", studentId: "st-1", date: `${y}-${m}-10`, time: "14:30", isDouble: false, parking: 5 },
-          { id: "ls-3", studentId: "st-2", date: `${y}-${m}-12`, time: "09:00", isDouble: true, parking: 0 }
+          { id: "ls-2", studentId: "st-1", date: `${y}-${m}-15`, time: "14:30", isDouble: false, parking: 5 }
         ]
       };
     }
@@ -1197,8 +1247,6 @@
     let activeKpiKey = null;
     let activeOpInfoKey = null;
     let latestAnalyticsMetrics = null;
-    let monthChartInstance = null;
-    let studentChartInstance = null;
 
     function formatDateISO(d) {
       const y = d.getFullYear();
@@ -1211,7 +1259,7 @@
       return Number(val || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
     }
 
-    // --- AUTENTICAÇÃO DO PROFESSOR ---
+    // --- AUTENTICAÇÃO ---
     function loadUsers() {
       try {
         return JSON.parse(localStorage.getItem(AUTH_USERS_KEY) || "[]");
@@ -1230,20 +1278,12 @@
       document.getElementById("tabRegisterMode").classList.toggle("active", !isLogin);
       document.getElementById("loginForm").classList.toggle("hidden", !isLogin);
       document.getElementById("registerForm").classList.toggle("hidden", isLogin);
-      hideFeedback("loginFeedback");
-      hideFeedback("registerFeedback");
     }
 
     function showFeedback(elId, msg, isError) {
       const el = document.getElementById(elId);
       el.textContent = msg;
       el.className = `status-msg ${isError ? "status-err" : "status-ok"}`;
-    }
-
-    function hideFeedback(elId) {
-      const el = document.getElementById(elId);
-      el.className = "status-msg hidden";
-      el.textContent = "";
     }
 
     function handleRegisterSubmit(e) {
@@ -1260,7 +1300,7 @@
 
       const users = loadUsers();
       if (users.some(u => u.email === email)) {
-        showFeedback("registerFeedback", "Já existe um cadastro com este e-mail. Use a aba Entrar.", true);
+        showFeedback("registerFeedback", "Já existe um cadastro com este e-mail.", true);
         return;
       }
 
@@ -1314,6 +1354,9 @@
       }
 
       state.params = { ...DEFAULT_PARAMS, ...(state.params || {}) };
+      if (!Array.isArray(state.quickSimulations)) {
+        state.quickSimulations = getDefaultWorkspace().quickSimulations;
+      }
 
       document.getElementById("authView").classList.add("hidden");
       document.getElementById("appView").classList.remove("hidden");
@@ -1352,7 +1395,6 @@
       }
     }
 
-    // --- NAVEGAÇÃO ---
     function switchTab(tabName) {
       document.querySelectorAll(".nav-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.tab === tabName);
@@ -1364,46 +1406,53 @@
         document.getElementById("pageHeading").textContent = TAB_HEADERS[tabName].title;
         document.getElementById("pageSubheading").textContent = TAB_HEADERS[tabName].sub;
       }
-      if (tabName === "calendar" || tabName === "analytics" || tabName === "students") {
-        renderAll();
-      }
+      renderAll();
     }
 
-    // --- PARÂMETROS E CÁLCULOS ---
+    // --- PARÂMETROS BASE ---
     function syncParamsToInputs() {
       const p = state.params;
-      document.getElementById("pBaseClassPrice").value = p.baseClassPrice;
-      document.getElementById("pWeekendSurchargePct").value = p.weekendSurchargePct;
-      document.getElementById("pPackageDiscountPct").value = p.packageDiscountPct;
-      document.getElementById("pPackageClassesCount").value = p.packageClassesCount;
-      document.getElementById("pReservePct").value = p.reservePct;
+      document.getElementById("pClassDurationMin").value = p.classDurationMin;
       document.getElementById("pPrepMinutes").value = p.prepMinutes;
       document.getElementById("pFuelPrice").value = p.fuelPrice;
       document.getElementById("pCarConsumption").value = p.carConsumption;
       document.getElementById("pWearFactorPct").value = p.wearFactorPct;
+      document.getElementById("pReservePct").value = p.reservePct;
+
+      document.getElementById("pBaseClassPrice").value = p.baseClassPrice;
+      document.getElementById("pPackageClassesCount").value = p.packageClassesCount;
+      document.getElementById("pPackageDiscountPct").value = p.packageDiscountPct;
+      document.getElementById("pWeekendSurchargePct").value = p.weekendSurchargePct;
       document.getElementById("pParkingDefault").value = p.parkingDefault;
       document.getElementById("pMaterialsMonthly").value = p.materialsMonthly;
+      updateBadges();
+    }
+
+    function updateBadges() {
+      const p = state.params;
+      document.getElementById("topLessonBadge").textContent = `Hora-aula ${p.classDurationMin} min`;
+      document.getElementById("sidebarParamSummary").textContent = `Aula ${p.classDurationMin} min • Reserva ${p.reservePct}%`;
     }
 
     function onParamChange() {
       const p = state.params;
-      p.baseClassPrice = Math.max(0, Number(document.getElementById("pBaseClassPrice").value) || 0);
-      p.weekendSurchargePct = Math.max(0, Number(document.getElementById("pWeekendSurchargePct").value) || 0);
-      p.packageDiscountPct = Math.min(80, Math.max(0, Number(document.getElementById("pPackageDiscountPct").value) || 0));
-      p.packageClassesCount = Math.max(1, Math.round(Number(document.getElementById("pPackageClassesCount").value) || 4));
-      p.reservePct = Math.min(90, Math.max(0, Number(document.getElementById("pReservePct").value) || 0));
+      p.classDurationMin = Math.max(15, Number(document.getElementById("pClassDurationMin").value) || 50);
       p.prepMinutes = Math.max(0, Number(document.getElementById("pPrepMinutes").value) || 0);
       p.fuelPrice = Math.max(0, Number(document.getElementById("pFuelPrice").value) || 0);
       p.carConsumption = Math.max(0.1, Number(document.getElementById("pCarConsumption").value) || 1);
       p.wearFactorPct = Math.max(0, Number(document.getElementById("pWearFactorPct").value) || 0);
+      p.reservePct = Math.min(90, Math.max(0, Number(document.getElementById("pReservePct").value) || 0));
+
+      p.baseClassPrice = Math.max(0, Number(document.getElementById("pBaseClassPrice").value) || 0);
+      p.packageClassesCount = Math.max(1, Math.round(Number(document.getElementById("pPackageClassesCount").value) || 4));
+      p.packageDiscountPct = Math.min(80, Math.max(0, Number(document.getElementById("pPackageDiscountPct").value) || 0));
+      p.weekendSurchargePct = Math.max(0, Number(document.getElementById("pWeekendSurchargePct").value) || 0);
       p.parkingDefault = Math.max(0, Number(document.getElementById("pParkingDefault").value) || 0);
       p.materialsMonthly = Math.max(0, Number(document.getElementById("pMaterialsMonthly").value) || 0);
 
       persistWorkspace();
-      renderTariffHighlights();
-      renderStudents();
-      renderCalendar();
-      renderAnalytics();
+      updateBadges();
+      renderAll();
     }
 
     function resetParamsToDefault() {
@@ -1413,63 +1462,243 @@
       renderAll();
     }
 
-    function isWeekendDate(dateStr) {
-      const [y, m, d] = dateStr.split("-").map(Number);
-      const dow = new Date(y, m - 1, d).getDay();
-      return dow === 0 || dow === 6;
-    }
-
-    function getUnitGrossPrice(planType, weekend) {
-      const p = state.params;
-      let price = p.baseClassPrice;
-      if (planType === "package") {
-        price = price * (1 - p.packageDiscountPct / 100);
-      }
-      if (weekend) {
-        price = price * (1 + p.weekendSurchargePct / 100);
-      }
-      return price;
-    }
-
     function getFuelCostPerKm() {
-      const p = state.params;
-      return p.fuelPrice / p.carConsumption;
+      return state.params.fuelPrice / state.params.carConsumption;
     }
 
     function getWearCostPerKm() {
       return getFuelCostPerKm() * (state.params.wearFactorPct / 100);
     }
 
-    function renderTariffHighlights() {
-      const p = state.params;
-      const singleWeekday = getUnitGrossPrice("single", false);
-      const singleWeekend = getUnitGrossPrice("single", true);
-      const pkgUnitWeekday = getUnitGrossPrice("package", false);
-      const pkgTotalWeekday = pkgUnitWeekday * p.packageClassesCount;
-      const pkgUnitWeekend = getUnitGrossPrice("package", true);
+    // --- ANÁLISE RÁPIDA ---
+    function populateQuickStudentDropdown() {
+      const sel = document.getElementById("quickLoadStudentSelect");
+      const currentVal = sel.value;
+      sel.innerHTML = `<option value="">Puxar dados de um aluno...</option>` +
+        state.students.map(s => `<option value="${s.id}">${escapeHtml(s.name)} (${s.distanceKm} km)</option>`).join("");
+      sel.value = currentVal;
+    }
 
-      document.getElementById("tariffHighlights").innerHTML = `
-        <div class="tariff-box">
-          <div class="t-title">Aula Avulsa (Dia Útil)</div>
-          <div class="t-price">${formatBRL(singleWeekday)}</div>
-          <div class="t-sub">Hora-aula de 50 min • Dupla: ${formatBRL(singleWeekday * 2)}</div>
+    function fillQuickFromStudent() {
+      const id = document.getElementById("quickLoadStudentSelect").value;
+      const st = state.students.find(s => s.id === id);
+      if (!st) return;
+
+      document.getElementById("qLabel").value = st.name;
+      document.getElementById("qDistanceKm").value = st.distanceKm;
+      document.getElementById("qCommuteMin").value = st.commuteMin;
+      document.getElementById("qParkingPerClass").value = state.params.parkingDefault;
+
+      if (st.planType === "package") {
+        document.getElementById("qClassCount").value = state.params.packageClassesCount;
+        document.getElementById("qTripsCount").value = state.params.packageClassesCount;
+      } else {
+        document.getElementById("qClassCount").value = 1;
+        document.getElementById("qTripsCount").value = 1;
+      }
+
+      if (st.customPrice && st.customPrice > 0) {
+        document.getElementById("qTargetPrice").value = st.customPrice;
+        document.querySelector('input[name="qPriceMode"][value="per_class"]').checked = true;
+      }
+
+      renderQuickAnalysis();
+    }
+
+    function calculateQuickMetrics(sim) {
+      const p = state.params;
+      const classCount = Math.max(1, Number(sim.classCount) || 1);
+      const tripsCount = Math.max(1, Number(sim.tripsCount) || 1);
+      const targetPrice = Math.max(0, Number(sim.targetPrice) || 0);
+      const distanceKm = Math.max(0, Number(sim.distanceKm) || 0);
+      const commuteMin = Math.max(0, Number(sim.commuteMin) || 0);
+      const parkingPerClass = Math.max(0, Number(sim.parkingPerClass) || 0);
+
+      const grossTotal = sim.priceMode === "total_pkg" ? targetPrice : targetPrice * classCount;
+      const grossPerClass = grossTotal / classCount;
+
+      const fuelTotal = tripsCount * distanceKm * getFuelCostPerKm();
+      const wearTotal = tripsCount * distanceKm * getWearCostPerKm();
+      const parkingTotal = classCount * parkingPerClass;
+      const opCostTotal = fuelTotal + wearTotal + parkingTotal;
+      const opCostPerClass = opCostTotal / classCount;
+
+      const reserveTotal = grossTotal * (p.reservePct / 100);
+      const netTotal = grossTotal - opCostTotal - reserveTotal;
+      const netPerClass = netTotal / classCount;
+
+      const totalMinutes = (classCount * (p.classDurationMin + p.prepMinutes)) + (tripsCount * commuteMin);
+      const totalHours = totalMinutes / 60;
+      const hourlyReal = totalHours > 0 ? netTotal / totalHours : 0;
+
+      return {
+        classCount,
+        tripsCount,
+        grossTotal,
+        grossPerClass,
+        fuelTotal,
+        wearTotal,
+        parkingTotal,
+        opCostTotal,
+        opCostPerClass,
+        reserveTotal,
+        netTotal,
+        netPerClass,
+        totalHours,
+        hourlyReal
+      };
+    }
+
+    function getCurrentQuickFormData() {
+      const modeEl = document.querySelector('input[name="qPriceMode"]:checked');
+      return {
+        label: document.getElementById("qLabel").value.trim() || "Simulação sem nome",
+        targetPrice: Math.max(0, Number(document.getElementById("qTargetPrice").value) || 0),
+        priceMode: modeEl ? modeEl.value : "per_class",
+        classCount: Math.max(1, Math.round(Number(document.getElementById("qClassCount").value) || 1)),
+        tripsCount: Math.max(1, Math.round(Number(document.getElementById("qTripsCount").value) || 1)),
+        distanceKm: Math.max(0, Number(document.getElementById("qDistanceKm").value) || 0),
+        commuteMin: Math.max(0, Number(document.getElementById("qCommuteMin").value) || 0),
+        parkingPerClass: Math.max(0, Number(document.getElementById("qParkingPerClass").value) || 0)
+      };
+    }
+
+    function renderQuickAnalysis() {
+      const sim = getCurrentQuickFormData();
+      const m = calculateQuickMetrics(sim);
+      const p = state.params;
+
+      document.getElementById("quickResultTitle").textContent =
+        `Resultado: ${sim.label} (${m.classCount} aula${m.classCount > 1 ? "s" : ""} • ${formatBRL(m.grossPerClass)}/aula)`;
+      document.getElementById("quickResultSubtitle").textContent =
+        `Considerando ${m.tripsCount} viagem(ns) de ${sim.distanceKm} km, aula de ${p.classDurationMin} min + ${p.prepMinutes} min preparo e ${p.reservePct}% de reserva.`;
+
+      document.getElementById("quickKpis").innerHTML = `
+        <div class="kpi indigo">
+          <div class="kpi-top"><span class="label">Bruto Cobrado</span></div>
+          <div class="value">${formatBRL(m.grossTotal)}</div>
+          <div class="hint">${m.classCount} × ${formatBRL(m.grossPerClass)} / aula</div>
         </div>
-        <div class="tariff-box">
-          <div class="t-title">Aula Avulsa (Fim de Semana)</div>
-          <div class="t-price">${formatBRL(singleWeekend)}</div>
-          <div class="t-sub">+${p.weekendSurchargePct}% de adicional • Dupla: ${formatBRL(singleWeekend * 2)}</div>
+        <div class="kpi amber">
+          <div class="kpi-top"><span class="label">Custo Operacional</span></div>
+          <div class="value">${formatBRL(m.opCostTotal)}</div>
+          <div class="hint">${formatBRL(m.opCostPerClass)} / aula (viagens + estac.)</div>
         </div>
-        <div class="tariff-box">
-          <div class="t-title">Pacote Mensal (${p.packageClassesCount} aulas)</div>
-          <div class="t-price">${formatBRL(pkgTotalWeekday)}</div>
-          <div class="t-sub">${formatBRL(pkgUnitWeekday)}/aula (-${p.packageDiscountPct}% antecipado)</div>
+        <div class="kpi teal">
+          <div class="kpi-top"><span class="label">Reserva (${p.reservePct}%)</span></div>
+          <div class="value">${formatBRL(m.reserveTotal)}</div>
+          <div class="hint">Guardado para férias / imprevistos</div>
         </div>
-        <div class="tariff-box">
-          <div class="t-title">Pacote / Aula (Fim de Semana)</div>
-          <div class="t-price">${formatBRL(pkgUnitWeekend)}</div>
-          <div class="t-sub">Reserva retida: ${p.reservePct}% por aula</div>
+        <div class="kpi emerald">
+          <div class="kpi-top"><span class="label">Vai para o seu bolso</span></div>
+          <div class="value">${formatBRL(m.netTotal)}</div>
+          <div class="hint"><strong>${formatBRL(m.netPerClass)} / aula</strong> • ${formatBRL(m.hourlyReal)} / hora real</div>
         </div>
       `;
+
+      document.getElementById("quickDetailSummary").innerHTML = `
+        <div class="detail-popover-head">
+          <span>Detalhamento da Conta (Transparência)</span>
+        </div>
+        <p>
+          <strong>• Custo Operacional (${formatBRL(m.opCostTotal)}):</strong>
+          Combustível (${formatBRL(m.fuelTotal)}) + Desgaste ${p.wearFactorPct}% (${formatBRL(m.wearTotal)}) + Estacionamento (${formatBRL(m.parkingTotal)}).
+        </p>
+        <p style="margin-top:4px;">
+          <strong>• Tempo Total Dedicado (${m.totalHours.toFixed(2)}h):</strong>
+          ${m.classCount} aula(s) de ${p.classDurationMin} min + ${p.prepMinutes} min de preparo/aula + ${m.tripsCount} trajeto(s) de ${sim.commuteMin} min.
+        </p>
+        <div class="detail-formula">
+          Líquido Real: ${formatBRL(m.grossTotal)} − ${formatBRL(m.opCostTotal)} − ${formatBRL(m.reserveTotal)} = ${formatBRL(m.netTotal)} (${formatBRL(m.hourlyReal)}/hora real)
+        </div>
+      `;
+    }
+
+    function saveQuickSimulation() {
+      const sim = getCurrentQuickFormData();
+      const existingIdx = state.quickSimulations.findIndex(
+        item => item.label.toLowerCase() === sim.label.toLowerCase()
+      );
+
+      if (existingIdx >= 0) {
+        state.quickSimulations[existingIdx] = { ...state.quickSimulations[existingIdx], ...sim };
+      } else {
+        state.quickSimulations.unshift({ id: "sim-" + Date.now(), ...sim });
+      }
+
+      persistWorkspace();
+      renderSavedSimulations();
+      showFeedback("quickSaveFeedback", `Simulação "${sim.label}" salva na sua base de referência.`, false);
+      setTimeout(() => {
+        document.getElementById("quickSaveFeedback").classList.add("hidden");
+      }, 3000);
+    }
+
+    function loadQuickSimulation(id) {
+      const sim = state.quickSimulations.find(s => s.id === id);
+      if (!sim) return;
+      document.getElementById("qLabel").value = sim.label;
+      document.getElementById("qTargetPrice").value = sim.targetPrice;
+      const radio = document.querySelector(`input[name="qPriceMode"][value="${sim.priceMode || "per_class"}"]`);
+      if (radio) radio.checked = true;
+      document.getElementById("qClassCount").value = sim.classCount;
+      document.getElementById("qTripsCount").value = sim.tripsCount;
+      document.getElementById("qDistanceKm").value = sim.distanceKm;
+      document.getElementById("qCommuteMin").value = sim.commuteMin;
+      document.getElementById("qParkingPerClass").value = sim.parkingPerClass;
+      renderQuickAnalysis();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function deleteQuickSimulation(id) {
+      state.quickSimulations = state.quickSimulations.filter(s => s.id !== id);
+      persistWorkspace();
+      renderSavedSimulations();
+    }
+
+    function resetQuickForm() {
+      document.getElementById("qLabel").value = "";
+      document.getElementById("qTargetPrice").value = "150";
+      document.querySelector('input[name="qPriceMode"][value="per_class"]').checked = true;
+      document.getElementById("qClassCount").value = "4";
+      document.getElementById("qTripsCount").value = "4";
+      document.getElementById("qDistanceKm").value = "15";
+      document.getElementById("qCommuteMin").value = "30";
+      document.getElementById("qParkingPerClass").value = state.params.parkingDefault;
+      document.getElementById("quickLoadStudentSelect").value = "";
+      renderQuickAnalysis();
+    }
+
+    function renderSavedSimulations() {
+      const container = document.getElementById("savedSimulationsContainer");
+      if (!state.quickSimulations.length) {
+        container.innerHTML = `<p class="card-subtitle">Nenhuma simulação salva ainda. Preencha acima e clique em <strong>Salvar esta análise na base</strong>.</p>`;
+        return;
+      }
+
+      container.innerHTML = state.quickSimulations.map(sim => {
+        const m = calculateQuickMetrics(sim);
+        return `
+          <div class="saved-sim-card">
+            <div class="saved-sim-top">
+              <div>
+                <div class="saved-sim-title">${escapeHtml(sim.label)}</div>
+                <div class="saved-sim-sub">
+                  Cobrando: <strong>${formatBRL(m.grossPerClass)}/aula</strong> (${m.classCount} aula${m.classCount > 1 ? "s" : ""} • ${sim.distanceKm} km)
+                </div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="loadQuickSimulation('${sim.id}')">Carregar</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteQuickSimulation('${sim.id}')">×</button>
+              </div>
+            </div>
+            <div class="saved-sim-metrics">
+              Bruto: <strong>${formatBRL(m.grossTotal)}</strong> • Custo Op.: <strong>${formatBRL(m.opCostTotal)}</strong><br/>
+              Sobra no bolso: <strong style="color:var(--emerald);">${formatBRL(m.netTotal)}</strong> (${formatBRL(m.netPerClass)}/aula • ${formatBRL(m.hourlyReal)}/h)
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
     // --- ALUNOS ---
@@ -1485,8 +1714,7 @@
         distanceKm: Math.max(0, Number(document.getElementById("stDistanceKm").value) || 0),
         commuteMin: Math.max(0, Number(document.getElementById("stCommuteMin").value) || 0),
         planType: document.getElementById("stPlanType").value,
-        diagHours: Math.max(0, Number(document.getElementById("stDiagHours").value) || 0),
-        diagFee: Math.max(0, Number(document.getElementById("stDiagFee").value) || 0),
+        customPrice: Math.max(0, Number(document.getElementById("stCustomPrice").value) || 0),
         color: document.getElementById("stColor").value || "#0f766e",
         notes: document.getElementById("stNotes").value.trim()
       };
@@ -1500,9 +1728,7 @@
 
       persistWorkspace();
       clearStudentForm();
-      renderStudents();
-      renderCalendar();
-      renderAnalytics();
+      renderAll();
     }
 
     function editStudent(id) {
@@ -1516,8 +1742,7 @@
       document.getElementById("stDistanceKm").value = st.distanceKm;
       document.getElementById("stCommuteMin").value = st.commuteMin;
       document.getElementById("stPlanType").value = st.planType;
-      document.getElementById("stDiagHours").value = st.diagHours || 0;
-      document.getElementById("stDiagFee").value = st.diagFee || 0;
+      document.getElementById("stCustomPrice").value = st.customPrice || state.params.baseClassPrice;
       document.getElementById("stColor").value = st.color || "#0f766e";
       document.getElementById("stNotes").value = st.notes || "";
       switchTab("students");
@@ -1535,8 +1760,27 @@
       document.getElementById("studentForm").reset();
       document.getElementById("stId").value = "";
       document.getElementById("stColor").value = "#0f766e";
-      document.getElementById("stDistanceKm").value = "20";
-      document.getElementById("stCommuteMin").value = "40";
+      document.getElementById("stDistanceKm").value = "18";
+      document.getElementById("stCommuteMin").value = "35";
+      document.getElementById("stCustomPrice").value = "150";
+    }
+
+    function isWeekendDate(dateStr) {
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const dow = new Date(y, m - 1, d).getDay();
+      return dow === 0 || dow === 6;
+    }
+
+    function getStudentUnitGross(st, weekend) {
+      const p = state.params;
+      let base = st && st.customPrice > 0 ? st.customPrice : p.baseClassPrice;
+      if ((!st || !st.customPrice) && st && st.planType === "package") {
+        base = base * (1 - p.packageDiscountPct / 100);
+      }
+      if (weekend) {
+        base = base * (1 + p.weekendSurchargePct / 100);
+      }
+      return base;
     }
 
     function getStudentMonthClassUnits(studentId, monthStr) {
@@ -1551,18 +1795,13 @@
       const pkgSize = state.params.packageClassesCount;
 
       if (!state.students.length) {
-        container.innerHTML = `<p class="card-subtitle">Nenhum aluno cadastrado ainda. Use o formulário acima para adicionar.</p>`;
+        container.innerHTML = `<p class="card-subtitle">Nenhum aluno cadastrado ainda.</p>`;
         return;
       }
 
       container.innerHTML = state.students.map(st => {
-        const unitBase = getUnitGrossPrice(st.planType, false);
-        const unitWknd = getUnitGrossPrice(st.planType, true);
+        const unitBase = getStudentUnitGross(st, false);
         const bookedUnits = getStudentMonthClassUnits(st.id, activeMonth);
-
-        const priceSummary = st.planType === "package"
-          ? `Pacote (${pkgSize} aulas): <strong>${formatBRL(unitBase * pkgSize)}</strong> (${formatBRL(unitBase)}/aula • FDS: ${formatBRL(unitWknd)}/aula)`
-          : `Avulsa: <strong>${formatBRL(unitBase)}</strong>/aula • FDS: <strong>${formatBRL(unitWknd)}</strong>/aula`;
 
         return `
           <div class="student-card" style="border-left-color: ${st.color}">
@@ -1577,23 +1816,20 @@
               </div>
             </div>
             <div class="student-meta" style="margin-top:8px;">
-              Ida/volta: <strong>${st.distanceKm} km</strong> (${st.commuteMin} min)
-              ${st.preferredTime ? ` • Pref.: ${escapeHtml(st.preferredTime)}` : ""}
+              Ida/volta: <strong>${st.distanceKm} km</strong> (${st.commuteMin} min) • Valor/aula: <strong>${formatBRL(unitBase)}</strong>
             </div>
-            <div class="student-meta" style="margin-top:4px;">${priceSummary}</div>
             ${st.notes ? `<div class="student-meta" style="margin-top:4px; font-style:italic;">"${escapeHtml(st.notes)}"</div>` : ""}
             <div>
               <span class="pill ${st.planType === "package" ? "pill-package" : "pill-single"}">
                 ${st.planType === "package" ? `Pacote ${bookedUnits}/${pkgSize} aulas no mês` : `Avulsa (${bookedUnits} aula(s) no mês)`}
               </span>
-              ${(st.diagHours > 0 || st.diagFee > 0) ? `<span class="pill pill-diag">Diagnóstico: ${st.diagHours}h${st.diagFee > 0 ? " • " + formatBRL(st.diagFee) : ""}</span>` : ""}
             </div>
           </div>
         `;
       }).join("");
     }
 
-    // --- CALENDÁRIO VISUAL ---
+    // --- CALENDÁRIO ---
     function changeMonth(delta) {
       calCursor = new Date(calCursor.getFullYear(), calCursor.getMonth() + delta, 1);
       renderCalendar();
@@ -1621,12 +1857,8 @@
       if (calMode === "month") {
         const firstDayOfMonth = new Date(year, month, 1).getDay();
         const totalDays = new Date(year, month + 1, 0).getDate();
-        for (let i = 0; i < firstDayOfMonth; i++) {
-          daysToRender.push(null);
-        }
-        for (let d = 1; d <= totalDays; d++) {
-          daysToRender.push(new Date(year, month, d));
-        }
+        for (let i = 0; i < firstDayOfMonth; i++) daysToRender.push(null);
+        for (let d = 1; d <= totalDays; d++) daysToRender.push(new Date(year, month, d));
       } else {
         const base = new Date(selectedDateStr + "T12:00:00");
         const startOfWeek = new Date(base);
@@ -1639,9 +1871,7 @@
       }
 
       html += daysToRender.map(dateObj => {
-        if (!dateObj) {
-          return `<div class="cal-day empty"></div>`;
-        }
+        if (!dateObj) return `<div class="cal-day empty"></div>`;
         const iso = formatDateISO(dateObj);
         const weekend = isWeekendDate(iso);
         const isSelected = iso === selectedDateStr;
@@ -1654,7 +1884,7 @@
           const color = st ? st.color : "#475569";
           const name = st ? st.name : "Aluno";
           const tag = ls.isDouble ? " (2x)" : "";
-          return `<div class="event-chip" style="background:${color}" title="${escapeHtml(ls.time + " - " + name + tag)}">${escapeHtml(ls.time)} ${escapeHtml(name)}${tag}</div>`;
+          return `<div class="event-chip" style="background:${color}">${escapeHtml(ls.time)} ${escapeHtml(name)}${tag}</div>`;
         }).join("");
 
         return `
@@ -1681,11 +1911,11 @@
       const panel = document.getElementById("dayDetailPanel");
       const [y, m, d] = selectedDateStr.split("-").map(Number);
       const niceDate = new Date(y, m - 1, d).toLocaleDateString("pt-BR", { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric" });
-      const weekend = isWeekendDate(selectedDateStr);
       const dayLessons = state.lessons.filter(l => l.date === selectedDateStr);
+      const dur = state.params.classDurationMin;
 
       const studentOptions = state.students.map(s =>
-        `<option value="${s.id}">${escapeHtml(s.name)} (${s.planType === "package" ? "Pacote" : "Avulsa"})</option>`
+        `<option value="${s.id}">${escapeHtml(s.name)}</option>`
       ).join("");
 
       const listHtml = dayLessons.length
@@ -1696,8 +1926,8 @@
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:9px 12px; background:#fff; border:1px solid var(--border); border-radius:9px; margin-bottom:8px;">
                 <div>
                   <strong style="color:${st ? st.color : "#0f172a"}">● ${escapeHtml(st ? st.name : "Aluno")}</strong>
-                  — ${escapeHtml(ls.time)} ${ls.isDouble ? "<strong>(Aula Dupla • 100 min • 1 viagem)</strong>" : "(Aula Simples • 50 min)"}
-                  <span style="font-size:0.82rem; color:var(--muted);">• Estac.: ${formatBRL(ls.parking)} • Ref. Aula: ${formatBRL(gross)}</span>
+                  — ${escapeHtml(ls.time)} ${ls.isDouble ? `(Dupla • ${dur * 2} min)` : `(Simples • ${dur} min)`}
+                  <span style="font-size:0.82rem; color:var(--muted);">• Estac.: ${formatBRL(ls.parking)} • Valor: ${formatBRL(gross)}</span>
                 </div>
                 <button class="btn btn-danger btn-sm" onclick="removeLesson('${ls.id}')">Remover</button>
               </div>
@@ -1706,12 +1936,7 @@
         : `<p class="card-subtitle" style="margin-bottom:10px;">Nenhuma aula agendada neste dia.</p>`;
 
       panel.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-          <div>
-            <strong>${niceDate.charAt(0).toUpperCase() + niceDate.slice(1)}</strong>
-            ${weekend ? `<span class="pill pill-diag" style="margin-left:8px;">Adicional Fim de Semana (+${state.params.weekendSurchargePct}%)</span>` : ""}
-          </div>
-        </div>
+        <div style="margin-bottom:10px;"><strong>${niceDate.charAt(0).toUpperCase() + niceDate.slice(1)}</strong></div>
         ${listHtml}
         ${state.students.length ? `
           <form onsubmit="addLessonToSelectedDay(event)" class="form-grid" style="align-items:end; margin-top:8px;">
@@ -1724,54 +1949,48 @@
               <input type="time" id="newLsTime" value="15:00" required />
             </div>
             <div class="field" style="margin-bottom:0;">
-              <label for="newLsDouble">Formato da aula</label>
+              <label for="newLsDouble">Formato</label>
               <select id="newLsDouble">
-                <option value="false">Aula Simples (1x • 50 min)</option>
-                <option value="true">Aula Dupla seguida (2x • 100 min)</option>
+                <option value="false">Simples (1x • ${dur} min)</option>
+                <option value="true">Dupla (2x • ${dur * 2} min)</option>
               </select>
             </div>
             <div class="field" style="margin-bottom:0;">
-              <label for="newLsParking">Estacionamento / taxa (R$)</label>
+              <label for="newLsParking">Estacionamento (R$)</label>
               <input type="number" id="newLsParking" step="0.5" min="0" value="${state.params.parkingDefault}" />
             </div>
             <div>
-              <button type="submit" class="btn btn-primary btn-full">+ Agendar neste dia</button>
+              <button type="submit" class="btn btn-primary btn-full">+ Agendar</button>
             </div>
           </form>
-        ` : `<p class="card-subtitle">Cadastre um aluno na aba <strong>2. Cadastro de Alunos</strong> para agendar aulas.</p>`}
+        ` : `<p class="card-subtitle">Cadastre um aluno na aba <strong>3. Cadastro de Alunos</strong> para agendar.</p>`}
       `;
     }
 
     function addLessonToSelectedDay(e) {
       e.preventDefault();
-      const lesson = {
+      state.lessons.push({
         id: "ls-" + Date.now(),
         studentId: document.getElementById("newLsStudent").value,
         date: selectedDateStr,
         time: document.getElementById("newLsTime").value,
         isDouble: document.getElementById("newLsDouble").value === "true",
         parking: Math.max(0, Number(document.getElementById("newLsParking").value) || 0)
-      };
-      state.lessons.push(lesson);
+      });
       persistWorkspace();
-      renderCalendar();
-      renderStudents();
-      renderAnalytics();
+      renderAll();
     }
 
     function removeLesson(id) {
       state.lessons = state.lessons.filter(l => l.id !== id);
       persistWorkspace();
-      renderCalendar();
-      renderStudents();
-      renderAnalytics();
+      renderAll();
     }
 
-    // --- ANÁLISE GLOBAL, CUSTOS DETALHADOS E GRÁFICOS ---
+    // --- ANÁLISE GLOBAL ---
     function calcLessonGross(lesson, student) {
       const weekend = isWeekendDate(lesson.date);
-      const planType = student ? student.planType : "single";
-      const unitPrice = getUnitGrossPrice(planType, weekend);
+      const unitPrice = getStudentUnitGross(student, weekend);
       return unitPrice * (lesson.isDouble ? 2 : 1);
     }
 
@@ -1786,7 +2005,7 @@
     function calcLessonTotalHours(lesson, student) {
       const p = state.params;
       const units = lesson.isDouble ? 2 : 1;
-      const classHours = (50 * units) / 60;
+      const classHours = (p.classDurationMin * units) / 60;
       const prepHours = (p.prepMinutes * units) / 60;
       const commuteHours = (student ? student.commuteMin : 0) / 60;
       return classHours + prepHours + commuteHours;
@@ -1812,28 +2031,28 @@
       const explanations = {
         gross: {
           title: "O que é a Arrecadação Bruta?",
-          text: `Soma das mensalidades de pacotes fechados no mês (com desconto antecipado de ${m.packageDiscountPct}% aplicado) mais eventuais aulas avulsas ou extras agendadas.`,
-          formula: `Total Bruto no Mês = ${formatBRL(m.totalGross)}`
+          text: "Soma das mensalidades e aulas agendadas no mês selecionado.",
+          formula: `Total Bruto = ${formatBRL(m.totalGross)}`
         },
         complete: {
           title: "O que é o Bruto + Custos Operacionais?",
-          text: `Soma do valor bruto cobrado com os custos operacionais de deslocamento e taxas das aulas. Dividido pelas ${m.totalClassUnits} aulas de referência do mês, mostra o valor completo equivalente por hora-aula.`,
-          formula: `${formatBRL(m.totalGross)} + ${formatBRL(m.totalTripOpCosts)} = ${formatBRL(m.globalGrossPlusTripOp)}  |  ÷ ${m.totalClassUnits} aulas = ${formatBRL(m.globalCompletePerClass)}/aula`
+          text: `Soma do valor bruto com os custos operacionais das viagens (${formatBRL(m.totalTripOpCosts)}). Dividido pelas ${m.totalClassUnits} aulas, mostra o valor completo equivalente por aula.`,
+          formula: `${formatBRL(m.totalGross)} + ${formatBRL(m.totalTripOpCosts)} = ${formatBRL(m.globalGrossPlusTripOp)} (÷ ${m.totalClassUnits} = ${formatBRL(m.globalCompletePerClass)}/aula)`
         },
         opcost: {
           title: "O que entra no Custo Operacional Total?",
-          text: `Soma de todos os gastos reais para realizar as aulas no mês: combustível (${formatBRL(m.totalFuel)}), desgaste do veículo (${formatBRL(m.totalWear)}), estacionamento/taxas (${formatBRL(m.totalParking)}) e materiais didáticos mensais (${formatBRL(m.materialsMonthly)}). Não inclui a Reserva %, que fica separada abaixo.`,
-          formula: `${formatBRL(m.totalFuel)} + ${formatBRL(m.totalWear)} + ${formatBRL(m.totalParking)} + ${formatBRL(m.materialsMonthly)} = ${formatBRL(m.totalOpWithMaterials)} (Reserva ${m.reservePct}%: ${formatBRL(m.totalReserve)})`
+          text: "Soma de combustível, desgaste do veículo, estacionamento/taxas e materiais didáticos fixos do mês.",
+          formula: `${formatBRL(m.totalFuel)} + ${formatBRL(m.totalWear)} + ${formatBRL(m.totalParking)} + ${formatBRL(m.materialsMonthly)} = ${formatBRL(m.totalOpWithMaterials)}`
         },
         net: {
-          title: "O que é o Ganho Líquido Real e como o ganho por aula é contabilizado?",
-          text: `É o valor livre que efetivamente sobra após descontar o Custo Operacional Total (incluindo materiais do mês) e a Reserva Retida (${m.reservePct}%). Dividido pelas ${m.totalClassUnits} aulas do mês, mostra o rendimento líquido médio de cada aula.`,
-          formula: `${formatBRL(m.totalGross)} − ${formatBRL(m.totalOpWithMaterials)} − ${formatBRL(m.totalReserve)} = ${formatBRL(m.finalNet)}  |  ÷ ${m.totalClassUnits} aulas = ${formatBRL(m.globalNetPerClass)}/aula`
+          title: "Como o Ganho Líquido Real e por aula são calculados?",
+          text: `É o valor livre após descontar o Custo Operacional Total (${formatBRL(m.totalOpWithMaterials)}) e a Reserva Retida (${formatBRL(m.totalReserve)}).`,
+          formula: `${formatBRL(m.totalGross)} − ${formatBRL(m.totalOpWithMaterials)} − ${formatBRL(m.totalReserve)} = ${formatBRL(m.finalNet)} (${formatBRL(m.globalNetPerClass)}/aula)`
         },
         hourly: {
           title: "Como é calculado o Ganho Real / Hora Total?",
-          text: `Divide o Ganho Líquido Real por todas as horas dedicadas no mês (${m.totalHours.toFixed(1)}h, somando os 50 min em sala, tempo de preparo de ${m.prepMinutes} min/aula e deslocamento ida e volta).`,
-          formula: `${formatBRL(m.finalNet)} ÷ ${m.totalHours.toFixed(2)}h totais = ${formatBRL(m.globalHourlyReal)}/h`
+          text: `Divide o Ganho Líquido Real pelas ${m.totalHours.toFixed(1)}h totais dedicadas (aula + preparo + deslocamento).`,
+          formula: `${formatBRL(m.finalNet)} ÷ ${m.totalHours.toFixed(2)}h = ${formatBRL(m.globalHourlyReal)}/h`
         }
       };
 
@@ -1869,24 +2088,24 @@
 
       const opInfos = {
         fuel: {
-          title: "Como o Combustível é calculado?",
-          text: `Calculado por viagem de ida e volta: divide a distância total (km) do aluno pelo consumo médio do veículo (${p.carConsumption} km/L) e multiplica pelo preço do litro (${formatBRL(p.fuelPrice)}/L). Em Aula Dupla (2x), considera apenas 1 viagem.`,
-          formula: `(Distância km ÷ ${p.carConsumption} km/L) × ${formatBRL(p.fuelPrice)} = ${formatBRL(getFuelCostPerKm())}/km  |  Total no mês: ${formatBRL(m.totalFuel)}`
+          title: "Cálculo do Combustível",
+          text: `(Distância ida e volta em km ÷ ${p.carConsumption} km/L) × ${formatBRL(p.fuelPrice)}/L por viagem realizada.`,
+          formula: `Custo por km: ${formatBRL(getFuelCostPerKm())}/km  |  Total no mês: ${formatBRL(m.totalFuel)}`
         },
         wear: {
-          title: "Como o Desgaste / Manutenção do Veículo é calculado?",
-          text: `Aplica o percentual configurado nos Parâmetros Fixos (${p.wearFactorPct}%) diretamente sobre o valor gasto com combustível em cada viagem, cobrindo troca de óleo, pneus, revisões e depreciação.`,
-          formula: `Combustível × ${p.wearFactorPct}% = ${formatBRL(getWearCostPerKm())}/km  |  Total no mês: ${formatBRL(m.totalWear)}`
+          title: "Cálculo do Desgaste do Veículo",
+          text: `Percentual de ${p.wearFactorPct}% aplicado sobre o valor gasto com combustível.`,
+          formula: `Desgaste por km: ${formatBRL(getWearCostPerKm())}/km  |  Total no mês: ${formatBRL(m.totalWear)}`
         },
         parking: {
-          title: "Como Estacionamento / Taxas são contabilizados?",
-          text: `Soma os valores de estacionamento ou pedágio informados em cada aula agendada no calendário (valor padrão configurado: ${formatBRL(p.parkingDefault)} por aula, editável no agendamento).`,
-          formula: `Total lançado nas aulas do mês = ${formatBRL(m.totalParking)}`
+          title: "Estacionamento / Taxas",
+          text: "Soma dos valores informados em cada aula lançada no calendário.",
+          formula: `Total no mês: ${formatBRL(m.totalParking)}`
         },
         materials: {
-          title: "Como os Materiais Didáticos do Mês entram na conta?",
-          text: `Valor fixo mensal definido na aba 1. Parâmetros Fixos (${formatBRL(p.materialsMonthly)}/mês) para impressões, apostilas e insumos, somado uma única vez no Custo Operacional Total do mês.`,
-          formula: `Custo fixo mensal = ${formatBRL(p.materialsMonthly)}`
+          title: "Materiais Didáticos do Mês",
+          text: "Custo fixo mensal definido nos parâmetros complementares.",
+          formula: `Total fixo mensal: ${formatBRL(p.materialsMonthly)}`
         }
       };
 
@@ -1917,7 +2136,6 @@
       let totalClassUnits = 0;
       let totalTrips = 0;
 
-      const studentChartRows = [];
       const opCostRowsHtml = [];
 
       const rowsHtml = state.students.map(st => {
@@ -1943,20 +2161,16 @@
         });
 
         if (st.planType === "package") {
-          const basePkgPrice = getUnitGrossPrice("package", false) * pkgSize;
+          const basePkgPrice = getStudentUnitGross(st, false) * pkgSize;
           if (bookedUnits <= pkgSize) {
             stGross = basePkgPrice;
           } else {
-            const extraUnits = bookedUnits - pkgSize;
-            stGross = basePkgPrice + (extraUnits * getUnitGrossPrice("package", false));
+            stGross = basePkgPrice + ((bookedUnits - pkgSize) * getStudentUnitGross(st, false));
           }
         }
 
-        const stCompleteTotal = stGross + stOpCost;
         const divisorUnits = st.planType === "package" ? Math.max(pkgSize, bookedUnits) : bookedUnits;
-        const stCompletePerClass = divisorUnits > 0 ? stCompleteTotal / divisorUnits : 0;
         const stOpPerClass = divisorUnits > 0 ? stOpCost / divisorUnits : 0;
-
         const stReserve = stGross * (p.reservePct / 100);
         const stNet = stGross - stOpCost - stReserve;
         const stNetPerClass = divisorUnits > 0 ? stNet / divisorUnits : 0;
@@ -1972,15 +2186,9 @@
         totalClassUnits += divisorUnits;
         totalTrips += tripsCount;
 
-        studentChartRows.push({
-          name: st.name,
-          gross: stGross,
-          complete: stCompleteTotal
-        });
-
         opCostRowsHtml.push(`
           <tr>
-            <td><strong style="color:${st.color}">● ${escapeHtml(st.name)}</strong> <span style="color:var(--muted); font-size:0.78rem;">(${st.distanceKm} km/viagem)</span></td>
+            <td><strong style="color:${st.color}">● ${escapeHtml(st.name)}</strong> <span style="color:var(--muted); font-size:0.78rem;">(${st.distanceKm} km)</span></td>
             <td>${bookedUnits} aula(s) • ${tripsCount} viagem(ns)</td>
             <td>${formatBRL(stFuel)}</td>
             <td>${formatBRL(stWear)}</td>
@@ -1998,10 +2206,8 @@
             <td>${bookedUnits}${st.planType === "package" ? ` / ${pkgSize}` : ""}</td>
             <td>${formatBRL(stGross)}</td>
             <td>${formatBRL(stOpCost)}</td>
-            <td class="col-highlight">${formatBRL(stCompleteTotal)}</td>
-            <td class="col-highlight">${divisorUnits > 0 ? `${formatBRL(stCompletePerClass)}/aula` : "—"}</td>
             <td>${formatBRL(stReserve)}</td>
-            <td><strong>${formatBRL(stNet)}</strong></td>
+            <td class="col-highlight">${formatBRL(stNet)}</td>
             <td>${divisorUnits > 0 ? `${formatBRL(stNetPerClass)}/aula` : "—"}</td>
             <td>${stHours > 0 ? `${formatBRL(stHourlyReal)}/h` : "—"}</td>
           </tr>
@@ -2025,9 +2231,6 @@
         materialsMonthly: p.materialsMonthly,
         totalOpWithMaterials,
         totalReserve,
-        reservePct: p.reservePct,
-        packageDiscountPct: p.packageDiscountPct,
-        prepMinutes: p.prepMinutes,
         globalGrossPlusTripOp,
         globalCompletePerClass,
         finalNet,
@@ -2038,45 +2241,45 @@
       };
 
       document.getElementById("globalKpis").innerHTML = `
-        <div class="kpi indigo ${activeKpiKey === "gross" ? "selected-kpi" : ""}" data-kpi="gross" onclick="toggleKpiDetail('gross')">
+        <div class="kpi clickable indigo ${activeKpiKey === "gross" ? "selected-kpi" : ""}" data-kpi="gross" onclick="toggleKpiDetail('gross')">
           <div class="kpi-top">
             <span class="label">Arrecadação Bruta (${monthStr})</span>
-            <button type="button" class="info-btn" title="Ver cálculo">?</button>
+            <button type="button" class="info-btn">?</button>
           </div>
           <div class="value">${formatBRL(totalGross)}</div>
           <div class="hint">Pacotes + aulas no mês</div>
         </div>
-        <div class="kpi teal ${activeKpiKey === "complete" ? "selected-kpi" : ""}" data-kpi="complete" onclick="toggleKpiDetail('complete')">
+        <div class="kpi clickable teal ${activeKpiKey === "complete" ? "selected-kpi" : ""}" data-kpi="complete" onclick="toggleKpiDetail('complete')">
           <div class="kpi-top">
             <span class="label">Bruto + Custos Operac.</span>
-            <button type="button" class="info-btn" title="Ver cálculo">?</button>
+            <button type="button" class="info-btn">?</button>
           </div>
           <div class="value">${formatBRL(globalGrossPlusTripOp)}</div>
-          <div class="hint">Equivale a ${totalClassUnits > 0 ? formatBRL(globalCompletePerClass) : "R$ 0,00"}/aula</div>
+          <div class="hint">${totalClassUnits > 0 ? formatBRL(globalCompletePerClass) : "R$ 0,00"} / aula</div>
         </div>
-        <div class="kpi amber ${activeKpiKey === "opcost" ? "selected-kpi" : ""}" data-kpi="opcost" onclick="toggleKpiDetail('opcost')">
+        <div class="kpi clickable amber ${activeKpiKey === "opcost" ? "selected-kpi" : ""}" data-kpi="opcost" onclick="toggleKpiDetail('opcost')">
           <div class="kpi-top">
             <span class="label">Custo Operacional Total</span>
-            <button type="button" class="info-btn" title="Ver cálculo">?</button>
+            <button type="button" class="info-btn">?</button>
           </div>
           <div class="value">${formatBRL(totalOpWithMaterials)}</div>
           <div class="hint">Reserva (${p.reservePct}%): ${formatBRL(totalReserve)}</div>
         </div>
-        <div class="kpi emerald ${activeKpiKey === "net" ? "selected-kpi" : ""}" data-kpi="net" onclick="toggleKpiDetail('net')">
+        <div class="kpi clickable emerald ${activeKpiKey === "net" ? "selected-kpi" : ""}" data-kpi="net" onclick="toggleKpiDetail('net')">
           <div class="kpi-top">
             <span class="label">Ganho Líquido Real</span>
-            <button type="button" class="info-btn" title="Ver cálculo">?</button>
+            <button type="button" class="info-btn">?</button>
           </div>
           <div class="value">${formatBRL(finalNet)}</div>
-          <div class="hint">Rende ${totalClassUnits > 0 ? formatBRL(globalNetPerClass) : "R$ 0,00"}/hora-aula</div>
+          <div class="hint">Rende ${totalClassUnits > 0 ? formatBRL(globalNetPerClass) : "R$ 0,00"} / aula</div>
         </div>
-        <div class="kpi ${activeKpiKey === "hourly" ? "selected-kpi" : ""}" data-kpi="hourly" onclick="toggleKpiDetail('hourly')">
+        <div class="kpi clickable ${activeKpiKey === "hourly" ? "selected-kpi" : ""}" data-kpi="hourly" onclick="toggleKpiDetail('hourly')">
           <div class="kpi-top">
             <span class="label">Ganho Real / Hora Total</span>
-            <button type="button" class="info-btn" title="Ver cálculo">?</button>
+            <button type="button" class="info-btn">?</button>
           </div>
           <div class="value">${totalHours > 0 ? formatBRL(globalHourlyReal) : "R$ 0,00"}</div>
-          <div class="hint">${totalHours.toFixed(1)}h totais (aula + prep. + trajeto)</div>
+          <div class="hint">${totalHours.toFixed(1)}h totais no mês</div>
         </div>
       `;
 
@@ -2087,7 +2290,7 @@
       if (state.students.length) {
         opBody.innerHTML = opCostRowsHtml.join("") + `
           <tr class="row-subtotal">
-            <td><strong>(+) Materiais Didáticos Fixos do Mês</strong></td>
+            <td><strong>(+) Materiais Didáticos Fixos</strong></td>
             <td>Custo mensal fixo</td>
             <td>—</td>
             <td>—</td>
@@ -2097,7 +2300,7 @@
             <td>—</td>
           </tr>
           <tr class="row-total">
-            <td><strong>(=) TOTAL CUSTO OPERACIONAL DO MÊS</strong></td>
+            <td><strong>(=) TOTAL CUSTO OPERACIONAL</strong></td>
             <td>${totalClassUnits} aula(s) • ${totalTrips} viagem(ns)</td>
             <td>${formatBRL(totalFuel)}</td>
             <td>${formatBRL(totalWear)}</td>
@@ -2108,114 +2311,12 @@
           </tr>
         `;
       } else {
-        opBody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--muted);">Cadastre alunos e aulas para detalhar os custos operacionais.</td></tr>`;
+        opBody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--muted);">Sem dados para o mês selecionado.</td></tr>`;
       }
 
       document.getElementById("studentBreakdownBody").innerHTML = rowsHtml || `
-        <tr><td colspan="11" style="text-align:center; color:var(--muted);">Sem dados para o mês selecionado.</td></tr>
+        <tr><td colspan="9" style="text-align:center; color:var(--muted);">Sem dados para o mês selecionado.</td></tr>
       `;
-
-      renderAnalyticsCharts(studentChartRows, {
-        gross: totalGross,
-        opCosts: totalTripOpCosts,
-        materials: p.materialsMonthly,
-        reserve: totalReserve,
-        net: finalNet
-      });
-    }
-
-    function renderAnalyticsCharts(studentRows, totals) {
-      if (typeof Chart === "undefined") return;
-
-      const monthCtx = document.getElementById("monthCompositionChart").getContext("2d");
-      if (monthChartInstance) monthChartInstance.destroy();
-
-      monthChartInstance = new Chart(monthCtx, {
-        type: "bar",
-        data: {
-          labels: ["Arrecadação Bruta", "Bruto + Custos Operac."],
-          datasets: [
-            {
-              label: "Ganho Líquido Real",
-              data: [Math.max(0, totals.net), 0],
-              backgroundColor: "#047857"
-            },
-            {
-              label: "Custos Operacionais (Viagens)",
-              data: [totals.opCosts, totals.opCosts],
-              backgroundColor: "#d97706"
-            },
-            {
-              label: "Materiais Didáticos",
-              data: [totals.materials, 0],
-              backgroundColor: "#93c5fd"
-            },
-            {
-              label: "Reserva Retida",
-              data: [totals.reserve, 0],
-              backgroundColor: "#64748b"
-            },
-            {
-              label: "Receita Bruta",
-              data: [0, totals.gross],
-              backgroundColor: "#3730a3"
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          scales: {
-            x: { stacked: true },
-            y: {
-              stacked: true,
-              ticks: {
-                callback: v => "R$ " + Number(v).toLocaleString("pt-BR")
-              }
-            }
-          },
-          plugins: {
-            legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } }
-          }
-        }
-      });
-
-      const stCtx = document.getElementById("studentCompositionChart").getContext("2d");
-      if (studentChartInstance) studentChartInstance.destroy();
-
-      studentChartInstance = new Chart(stCtx, {
-        type: "bar",
-        data: {
-          labels: studentRows.map(r => r.name),
-          datasets: [
-            {
-              label: "Bruto no Mês",
-              data: studentRows.map(r => r.gross),
-              backgroundColor: "#3730a3"
-            },
-            {
-              label: "Bruto + Custos (Completo)",
-              data: studentRows.map(r => r.complete),
-              backgroundColor: "#0f766e"
-            }
-          ]
-        },
-        options: {
-          indexAxis: "y",
-          responsive: true,
-          maintainAspectRatio: false,
-          scales: {
-            x: {
-              ticks: {
-                callback: v => "R$ " + Number(v).toLocaleString("pt-BR")
-              }
-            }
-          },
-          plugins: {
-            legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } }
-          }
-        }
-      });
     }
 
     function escapeHtml(str) {
@@ -2227,7 +2328,9 @@
     }
 
     function renderAll() {
-      renderTariffHighlights();
+      populateQuickStudentDropdown();
+      renderQuickAnalysis();
+      renderSavedSimulations();
       renderStudents();
       renderCalendar();
       renderAnalytics();
